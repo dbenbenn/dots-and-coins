@@ -26,7 +26,7 @@ The status page says who proved each bound and which proofs are checked in Lean.
 ## Contents
 
 - `docs/`: the pages above and their tests; `docs/publish.sh` runs the tests, pushes and waits until the pages are live
-- `search/`: search programs, see [search/README.md](search/README.md)
+- `search/`: the search programs that found these sets, and the sets as plain text files, see [search/README.md](search/README.md)
 
 The paper on 13 points is in [thirteen-points](https://github.com/dbenbenn/thirteen-points).
 

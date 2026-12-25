@@ -3,3 +3,10 @@ __pycache__/
 *.log
 *.out
 search/exact-covers/ec
+search/free-points/bb
+search/free-points/chain
+search/free-points/best/
+search/free-points/tmp/
+search/turned-packing/free
+search/turned-packing/shapes
+search/turned-packing/check
