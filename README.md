@@ -22,6 +22,7 @@ The status page says who proved each bound and which proofs are checked in Lean.
 - [132 points that cannot be covered exactly once](https://dbenbenn.github.io/dots-and-coins/exact.html)
 - [The plane of shifts](https://dbenbenn.github.io/dots-and-coins/shifts.html): every way to shift the honeycomb, seen at once
 - [Shortfall and excess](https://dbenbenn.github.io/dots-and-coins/shortfall.html): the idea behind the proof for 13 points
+- [Fourteen points, 364 triangles](https://dbenbenn.github.io/dots-and-coins/triangles.html): the new idea in the proof for 14 points
 
 ## Contents
 
