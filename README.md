@@ -9,7 +9,7 @@ Each number below is the largest n such that every n points in the plane can be 
 | | the disks | at least | at most |
 |---|---|---|---|
 | σ<sub>lattice</sub> | the densest lattice packing, shifted | 12 | 17 |
-| σ<sub>rotlat</sub> | the densest lattice packing, shifted and turned | 13 | 36 |
+| σ<sub>rotlat</sub> | the densest lattice packing, shifted and turned | 14 | 36 |
 | σ | any disjoint disks (the coin puzzle) | 14 | 38 |
 | σ̂ | any disks, every point in exactly one | 18 | 131 |
 
