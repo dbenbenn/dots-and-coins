@@ -17,7 +17,7 @@ So, numerically, every 17 points are covered by some shift, without rotating: an
 long as none is found, `prove.py` (with `ec.cpp`) decides exactly. `set132.json`: 132 points of the triangular lattice of spacing 1/7 with no exact cover, so σ̂ ≤ 131 ([proved in Lean](https://prove2.me/theorems/0f4c549a-3606-5c13-b562-56bffe7d1035)).
 
 **`disjoint-covers/`: small sets that disjoint unit disks cannot cover** (these programs look for sets of 42 points, starting from the 43 of Bundo and Nakai). `sig.py` is the GPU annealing for disjoint disks, `sihs.py` finds the smallest set with a given symmetry in a window by integer programming, `ssweep.py` runs over many lattices.
-They found none; `free-points/` below did. `prove.py` needs Bundo and Nakai's verifier (doi:10.5281/zenodo.24749021; set `DISK_VERIFIER`).
+They found none; `free-points/` below did. `prove.py` needs Bundo and Nakai's verifier (doi:10.5281/zenodo.24749021; set `DISK_VERIFIER`), or [our modified version](https://github.com/dbenbenn/disjoint-disk-verifier), which finds covers faster. Both are under GPL-3, so they are not in this repository.
 
 **`free-points/`: the search that found 41, 40 and 39 points that disjoint unit disks cannot cover.** Here the points move freely. For a point set Q, r(Q) is the smallest, over all families of disjoint unit disks, of the largest distance of a point to its nearest
 disk center; Q cannot be covered iff r(Q) ≥ 1. `chain.cpp` moves the points by linear programs to make r large and uses annealing to look for covers it has missed. Bundo and Nakai's exact verifier has the last word: a cover it finds joins the search, and a set it proves uncoverable loses a point.
@@ -38,6 +38,7 @@ g++ -O3 -march=native -std=c++20 -o bb bb.cpp
 ./bb sets/39.txt
 g++ -O3 -march=native -std=c++20 -o chain chain.cpp -I$HIGHS/include/highs -L$HIGHS/lib -lhighs
 export DISK_VERIFIER=/path/to/disjoint_unit_disk_cover
+export DUDC_BUDGET=100000   # used only by our modified verifier
 for seed in 1 2 3 4; do ./chain $seed 38 1 log$seed.jsonl > out$seed.txt & done; wait   # one hour; proved sets appear in best/
 ```
 
