@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many dots can coins always cover?</title>
+<meta name="description" content="Current bounds for covering points in the plane by disjoint unit disks, with proofs in Lean and interactive pictures.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--mut:#666;--line:#ddd;--bl:#1f6fc7;--btn:#f1f1f1}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--mut:#a0a0a0;--line:#3a3a3a;--bl:#5aa5f5;--btn:#2c2c2c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}h1{font-size:1.6rem;margin:0 0 4px;text-wrap:balance}h2{font-size:1.2rem;margin:2em 0 .3em}p{margin:.5em 0;max-width:70ch}.mut{color:var(--mut)}a{color:var(--bl)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-weight:600}thead th{color:var(--mut);font-size:.9rem}td b,.sym{font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap}td span{display:block;font-size:.9rem;color:var(--mut)}
+@media(max-width:680px){#now thead{display:none}#now tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#now th,#now td{display:block;border:0;padding:3px 0}#now td::before{content:attr(data-l);display:block;font-size:.85rem;color:var(--mut)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 18px;margin:14px 0}.cards a{color:inherit;text-decoration:none;display:block}.cards a:hover strong,.cards a:focus-visible strong{text-decoration:underline}.cards img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px var(--line);margin-bottom:8px}.cards strong{color:var(--bl)}.cards span{display:block;font-size:.92rem;color:var(--mut)}
+a:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+</style></head><body><main>
+<h1>How many dots can coins always cover?</h1>
+<p>Draw some dots on a table. You have as many equal coins as you like, and coins may not overlap. In 2008 <a href="http://inabapuzzle.com/hirameki/suuri_4.html">Naoki Inaba</a> asked for a proof that any ten dots can be covered. But some larger sets of dots cannot be covered, however you place the coins. Where is the limit? Nobody knows exactly. This page collects the best bounds we know of.</p>
+
+<h2>The bounds now</h2>
+<p>Each number is the largest n such that <em>every</em> set of n points can be covered in the given way, by open disks of radius 1.</p>
+<table id="now"><thead><tr><th>Number</th><th>At least</th><th>At most</th></tr></thead><tbody>
+<tr><th><span class="sym">σ<sub>lattice</sub></span><br><span class="mut" style="font-weight:400">one honeycomb of disks, which may be shifted</span></th>
+<td data-l="At least"><b>12</b><span><a href="https://arxiv.org/abs/2612.13642">Bundo and Nakai</a>, in the proof of their Theorem 3</span></td>
+<td data-l="At most"><b>17</b><span>Bundo and Nakai, <a href="shifts.html">18 points</a>. <a href="https://prove2.me/theorems/84dddd98-9a94-57f7-a759-df8c12a75e5c">Lean proof</a>. We <a href="https://prove2.me/theorems/235308b6-3047-51d2-b6e0-d7a9b9b26fd7">conjecture</a> that 17 is the exact value</span></td></tr>
+<tr><th><span class="sym">σ<sub>rotlat</sub></span><br><span class="mut" style="font-weight:400">one honeycomb of disks, which may be shifted and turned</span></th>
+<td data-l="At least"><b>13</b><span>ours, not yet published or in Lean. The <a href="https://github.com/dbenbenn/thirteen-points/blob/main/thirteen.pdf">draft paper</a> has the case where no two points are more than 48 apart</span></td>
+<td data-l="At most"><b>36</b><span>ours, <a href="turned.html">37 points</a>. <a href="https://prove2.me/theorems/8469c9b1-764a-5f55-8fdf-a64989c35fbb">Lean proof</a></span></td></tr>
+<tr><th><span class="sym">σ</span><br><span class="mut" style="font-weight:400">any disks that do not overlap: the coin puzzle</span></th>
+<td data-l="At least"><b>14</b><span>ours. <a href="https://prove2.me/theorems/28b8887c-8127-5f91-8bbe-7e8f0262cd86">Lean proof</a></span></td>
+<td data-l="At most"><b>38</b><span>ours, <a href="disjoint.html">39 points</a>. <a href="https://prove2.me/theorems/e868173e-a219-55c4-aa77-49ec68747604">Lean proof</a></span></td></tr>
+<tr><th><span class="sym"><math><mover accent="true"><mi mathvariant="normal">σ</mi><mo>^</mo></mover></math></span><br><span class="mut" style="font-weight:400">disks may overlap, but every point lies in exactly one</span></th>
+<td data-l="At least"><b>18</b><span>Bundo and Nakai, Theorem 4. <a href="https://prove2.me/theorems/f54858ad-c849-5959-80fb-7379f9ee4b40">Lean proof</a></span></td>
+<td data-l="At most"><b>131</b><span>ours, <a href="exact.html">132 points</a>. <a href="https://prove2.me/theorems/0f4c549a-3606-5c13-b562-56bffe7d1035">Lean proof</a></span></td></tr>
+</tbody></table>
+<p>Each way of covering allows more than the one before, so σ<sub>lattice</sub> ≤ σ<sub>rotlat</sub> ≤ σ ≤ <math><mover accent="true"><mi mathvariant="normal">σ</mi><mo>^</mo></mover></math>. It is not known whether any two of them differ. The names σ and <math><mover accent="true"><mi mathvariant="normal">σ</mi><mo>^</mo></mover></math> are those of Bundo and Nakai; the other two are ours.</p>
+
+<h2>Try it</h2>
+<div class="cards">
+<a href="disjoint.html"><picture><source srcset="img/disjoint-dark.png" media="(prefers-color-scheme:dark)"><img src="img/disjoint.png" alt="" width="540" height="360" loading="lazy"></picture><strong>39 points that disjoint disks cannot cover</strong><span>Drag coins over the points. You can cover any 38 of them.</span></a>
+<a href="turned.html"><picture><source srcset="img/turned-dark.png" media="(prefers-color-scheme:dark)"><img src="img/turned.png" alt="" width="540" height="360" loading="lazy"></picture><strong>37 points that no honeycomb covers</strong><span>Shift and turn the honeycomb. One point is always left out, but three separate disks cover them all.</span></a>
+<a href="exact.html"><picture><source srcset="img/exact-dark.png" media="(prefers-color-scheme:dark)"><img src="img/exact.png" alt="" width="540" height="360" loading="lazy"></picture><strong>132 points that cannot be covered exactly once</strong><span>Disks may overlap here, but no point may lie in two of them.</span></a>
+<a href="shifts.html"><picture><source srcset="img/shifts-dark.png" media="(prefers-color-scheme:dark)"><img src="img/shifts.png" alt="" width="540" height="360" loading="lazy"></picture><strong>The plane of shifts</strong><span>Every way to shift the honeycomb, seen at once. Includes the 18 points for σ<sub>lattice</sub>.</span></a>
+<a href="shortfall.html"><picture><source srcset="img/shortfall-dark.png" media="(prefers-color-scheme:dark)"><img src="img/shortfall.png" alt="" width="540" height="360" loading="lazy"></picture><strong>Shortfall and excess</strong><span>The idea behind the proof for 13 points.</span></a>
+<a href="forty.html"><picture><source srcset="img/forty-dark.png" media="(prefers-color-scheme:dark)"><img src="img/forty.png" alt="" width="540" height="360" loading="lazy"></picture><strong>40 points that disjoint disks cannot cover</strong><span>The record before the 39 points.</span></a>
+</div>
+
+<h2>How the bounds for σ moved</h2>
+<div class="wrap"><table><thead><tr><th>Year</th><th>Bound</th><th>Who</th></tr></thead><tbody>
+<tr><td>2008</td><td>σ ≥ 10</td><td><a href="http://inabapuzzle.com/hirameki/suuri_ans4.html">Inaba</a>. <a href="https://prove2.me/theorems/1e818742-bd1b-5f97-9123-35ac65440752">Lean proof</a></td></tr>
+<tr><td>2011</td><td>σ ≤ 54</td><td><a href="https://arxiv.org/abs/1101.3468">Elser</a></td></tr>
+<tr><td>2012</td><td>11 ≤ σ ≤ 49</td><td><a href="https://2012.cccg.ca/papers/paper13.pdf">Aloupis, Hearn, Iwasawa and Uehara</a>, after 53 points by Okayama, Kiyomi and Uehara</td></tr>
+<tr><td>2026</td><td>σ ≤ 43</td><td><a href="https://eurocg26.fernuni-hagen.de/booklet-contributions.pdf#page=42">Nakai and Bundo</a></td></tr>
+<tr><td>December 2026</td><td>12 ≤ σ ≤ 42</td><td><a href="https://arxiv.org/abs/2612.13642">Bundo and Nakai</a>; Lean proofs of <a href="https://prove2.me/theorems/4852eaea-c6cc-5e80-a324-a0c3b4203e59">12</a> and <a href="https://prove2.me/theorems/db78e4c7-8fab-5d7b-9c8a-3dbef5e42b9a">42</a>. <a href="https://arxiv.org/abs/2612.16399">Perrault</a> also proved 12</td></tr>
+<tr><td>December 2026</td><td>13 ≤ σ ≤ 39</td><td>ours: <a href="https://github.com/dbenbenn/thirteen-points/blob/main/thirteen.pdf">draft paper</a> and <a href="https://prove2.me/theorems/b00136e0-4ab2-5053-b318-ef158b4efdca">Lean proof</a> of 13, <a href="forty.html">40 points</a> and <a href="https://prove2.me/theorems/8eaffbc7-31b4-5e44-bdbf-37abfab61ad3">Lean proof</a> of 39</td></tr>
+<tr><td>December 2026</td><td>14 ≤ σ ≤ 38</td><td>ours, see above</td></tr>
+</tbody></table></div>
+
+<h2>About the proofs</h2>
+<p>“Lean proof” links to <a href="https://prove2.me/missions/ff18f74d-950a-4033-bb1f-dcc85f3a427f">prove2.me</a>, where a computer has checked every step in the proof language Lean. The bounds marked “ours” are recent, and no mathematician outside this project has reviewed them yet.</p>
+<p class="mut">By David Benbennick, using Claude, an AI model by Anthropic. Last change: 25 December 2026. <a href="https://github.com/dbenbenn/dots-and-coins">Source</a>.</p>
+</main></body></html>

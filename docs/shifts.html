@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The plane of shifts</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--mut:#666;--line:#9a9a9a;--disk:#ececec;--cell:#fafafa;--or:#f47230;--bl:#257de0;--gr:#00a884;--btn:#f1f1f1}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--mut:#a0a0a0;--line:#777;--disk:#2e2e2e;--cell:#222;--or:#e76624;--bl:#338ced;--gr:#00a888;--btn:#2c2c2c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 40px}h1{font-size:1.5rem;margin:0 0 4px;text-wrap:balance}p{margin:.4em 0;max-width:70ch}.mut{color:var(--mut)}
+.planes{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:0;margin:14px 0 8px}@media(max-width:720px){.planes{grid-template-columns:1fr}figure+figure{margin-top:16px}}
+figure{margin:0;min-width:0;display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0}figcaption{font-weight:600}figcaption span{display:block;font-weight:400;color:var(--mut);font-size:.88rem}
+canvas{display:block;width:100%;aspect-ratio:1;margin-top:6px;border-radius:6px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#say{margin:14px 0;display:grid;gap:6px}#say div{display:grid;grid-template-columns:minmax(0,21em) auto;gap:12px;align-items:center;justify-content:start}#say dt{color:var(--mut)}#say dd{margin:0}.v{display:block;width:5.8em;padding:2px 10px;border-radius:999px;background:var(--btn);text-align:center;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}.v.wide{width:11.5em}@media(max-width:480px){#say div{grid-template-columns:minmax(0,1fr) auto;justify-content:stretch}}
+.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:10px 0}a{color:var(--bl)}button{font:inherit;color:inherit;background:var(--btn);border:0;border-radius:6px;padding:7px 12px;cursor:pointer}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:flex;align-items:center;gap:8px}input[type=range]{width:170px;flex:none}#n{display:inline-block;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;font-weight:650}#less,#more{min-width:40px}button:disabled{opacity:.4;cursor:default}#deg{display:inline-block;width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9rem;color:var(--mut)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style></head><body><main>
+<h1>The plane of shifts</h1>
+<p class="mut">Can a honeycomb of disjoint unit disks be shifted so that it covers all the points? Every position on the right stands for one shift of the packing on the left. It belongs to the point that is farthest from its nearest disk center.</p>
+<div class="planes">
+<figure><figcaption>The points and the packing<span>Drag the background to shift the packing. Click a point to select it, or drag it. Double-click to add a point.</span></figcaption><canvas id="a" tabindex="0" aria-label="Points and disk packing. Arrow keys shift the packing, Delete removes the selected point."></canvas></figure>
+<figure><figcaption>The plane of shifts<span>Drag to move the cross: it is where the disk center is on the left. The hexagon is one cell, centered on the selected point; everything outside repeats it.</span></figcaption><canvas id="b" tabindex="0" aria-label="Plane of shifts divided into regions. Arrow keys move the cross."></canvas></figure>
+</div>
+<div class="key"><span><i style="background:var(--or)"></i>selected point and its region</span><span><i style="background:var(--bl)"></i>point under the pointer and its region</span><span><i style="background:var(--gr)"></i>shifts that cover all points</span></div>
+<div class="bar" role="group" aria-label="Point sets"><button data-set="hard">Hardest 13 points</button><button data-set="bn">18 points: no luck without rotating</button><button data-set="rnd">Random points</button><button id="best">Go to the best shift</button></div>
+<div class="bar" role="group" aria-label="Number of points"><span>Number of points</span><button id="less" aria-label="Remove the selected point" title="Remove the selected point">&minus;</button><output id="n" aria-live="polite">13</output><button id="more" aria-label="Add a point" title="Add a point at a random free place">+</button></div>
+<div class="bar"><label>Rotate the packing <input id="rot" type="range" min="0" max="60" step="0.5" value="0"><output id="deg">0.0°</output></label><label><input id="unit" type="checkbox" checked> unit circle around the selected point</label></div>
+<dl id="say">
+<div><dt>This shift</dt><dd><output id="v-miss" class="v wide" aria-live="polite"></output></dd></div>
+<div><dt>Farthest point from its nearest disk center</dt><dd><output id="v-far" class="v" aria-live="off"></output></dd></div>
+<div><dt>The same at the best shift</dt><dd><output id="v-best" class="v" aria-live="off"></output></dd></div>
+<div><dt>Shifts that cover every point</dt><dd><output id="v-good" class="v" aria-live="off"></output></dd></div>
+<div><dt>Share of the selected point</dt><dd><output id="v-share" class="v" aria-live="off"></output></dd></div>
+<div><dt>Average share</dt><dd><output id="v-avg" class="v" aria-live="off"></output></dd></div>
+</dl>
+<p class="mut">A shift covers every point when the farthest distance is below 1. The best shift and the percentage are measured on a grid of pixels, so a very thin green area can be missed.</p>
+<p class="mut">Both planes have the same scale and position. The center of the hexagon is the shift that puts a disk center exactly on the selected point, so the distance of the cross from the center is the distance of that point from its nearest disk center. Outside the unit circle, the shift misses the point.</p>
+<p class="mut">This picture belongs to <a href="https://github.com/dbenbenn/thirteen-points/blob/main/thirteen.pdf">Every thirteen points in the plane can be covered by disjoint unit disks</a>, which shows that for 13 points a covering by disjoint disks always exists, if the packing may also be rotated and far-apart groups of points are treated separately. See also <a href="shortfall.html">shortfall and excess</a>, the picture behind the proof, <a href="disjoint.html">39 points that disjoint disks cannot cover</a>, <a href="turned.html">37 points that no honeycomb of disks covers</a>, even if it may be turned, and <a href="exact.html">132 points that cannot be covered exactly once</a>. <a href="./">All current bounds</a>. <a href="https://github.com/dbenbenn/dots-and-coins">Source</a>.</p>
+</main><script>
+'use strict';
+const HARD=[[0.00521, -0.31806], [-0.27284, 0.63586], [-0.58575, -0.37842], [-0.34254, 0.16354], [0.3794, -0.61458], [-0.12738, -0.78826], [0.69231, 0.3997], [0.31127, 0.8279], [1.25365, 0.5156], [0.512, -0.14438], [0.13096, 0.28381], [-1.02964, -0.55422], [-0.92665, -0.02849]],BN=[[-0.709, 0.0], [0.709, 0.0], [0.0, -0.687624], [0.0, 0.687624], [0.0, -0.796743], [0.0, 0.796743], [-0.305, -0.2702], [-0.305, 0.2702], [0.305, -0.2702], [0.305, 0.2702], [-0.936, -0.505759], [-0.936, 0.505759], [0.936, -0.505759], [0.936, 0.505759], [-0.554, -0.701481], [-0.554, 0.701481], [0.554, -0.701481], [0.554, 0.701481]],S3=Math.sqrt(3),R=2,LIM=1.96;      // both planes show the square |x|,|y| <= R in the same coordinates; points can go anywhere in it
+let P,z=[-.222,-.141],al=0,sel=6,hov=-1,map=null,info={};
+const A=document.getElementById('a'),B=document.getElementById('b'),$=i=>document.getElementById(i);
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const rgb=n=>{const h=col(n).slice(1),f=h.length==3?[...h].map(c=>c+c):h.match(/../g);return f.map(x=>parseInt(x,16))};
+const rot=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+// nearest representative of (x,y) modulo the rotated lattice
+function red(x,y){const c=Math.cos(al),s=Math.sin(al),u=x*c+y*s,v=y*c-x*s;let a=u-2*Math.round(u/2),b=v-2*S3*Math.round(v/(2*S3)),u2=u-1,v2=v-S3,a2=u2-2*Math.round(u2/2),b2=v2-2*S3*Math.round(v2/(2*S3));
+ if(a2*a2+b2*b2<a*a+b*b){a=a2;b=b2}return[a*c-b*s,a*s+b*c]}
+const dist=(p,q)=>{const r=red(p[0]-q[0],p[1]-q[1]);return Math.hypot(r[0],r[1])};
+const mid=()=>P[sel];
+function size(c){const d=Math.min(2,devicePixelRatio||1),w=Math.max(200,Math.round(c.clientWidth*d));if(c.width!=w){c.width=c.height=w;map=null}return w}
+// right plane: which point is farthest, per pixel
+let fine=0;const H=2*S3,I=1/H;
+function compute(M=600){const W=size(B),N=Math.min(W,M),n=P.length,ix=new Int8Array(N*N),good=new Uint8Array(N*N),c=Math.cos(al),s=Math.sin(al);
+ let best=9,bz=z,cells=0,g=0,area=new Float64Array(n);const pu=Float64Array.from(P,p=>p[0]*c+p[1]*s),pv=Float64Array.from(P,p=>p[1]*c-p[0]*s);
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=((i+.5)/N*2-1)*R,y=-((j+.5)/N*2-1)*R,u=x*c+y*s,v=y*c-x*s;let bd=-1,bk=0;
+  for(let k=0;k<n;k++){let a=u-pu[k],b=v-pv[k],a2=a-1,b2=b-S3;a-=2*Math.floor(a*.5+.5);b-=H*Math.floor(b*I+.5);a2-=2*Math.floor(a2*.5+.5);b2-=H*Math.floor(b2*I+.5);const e=a*a+b*b,h=a2*a2+b2*b2,d=e<h?e:h;if(d>bd){bd=d;bk=k}}
+  const o=j*N+i;ix[o]=bk;good[o]=bd<1?1:0;
+  if(Math.abs(u)<=1&&Math.abs(u/2+v*S3/2)<=1&&Math.abs(-u/2+v*S3/2)<=1){cells++;area[bk]++;g+=good[o];if(bd<best){best=bd;bz=[x,y]}}}
+ map={N,ix,good};info={best:Math.sqrt(best),bz,share:Array.from(area,a=>a/cells),good:g/cells}}
+const off=document.createElement('canvas');
+function paintB(){if(!map)compute(live?260:600);const{N,ix,good}=map,W=B.width,g=B.getContext('2d'),im=g.createImageData(N,N),D=im.data,ce=rgb('--cell'),li=rgb('--line'),or=rgb('--or'),bl=rgb('--bl'),gr=rgb('--gr');
+ for(let o=0;o<N*N;o++){const k=ix[o],i=o%N;let c=k==sel?or:k==hov?bl:ce;if(good[o])c=k==sel||k==hov?c.map((v,t)=>.45*v+.55*gr[t]):gr.map((v,t)=>.6*v+.4*ce[t]);
+  if((i<N-1&&ix[o+1]!=k)||(o<N*N-N&&ix[o+N]!=k))c=li;for(let t=0;t<3;t++)D[4*o+t]=c[t];D[4*o+3]=255}
+ off.width=off.height=N;off.getContext('2d').putImageData(im,0,0);g.imageSmoothingEnabled=true;g.fillStyle=col('--bg');g.fillRect(0,0,W,W);g.globalAlpha=.38;g.drawImage(off,0,0,W,W);g.globalAlpha=1;
+ const u=W/(2*R),q=W/520,X=x=>W/2+u*x,Y=y=>W/2-u*y,hc=mid();
+ g.beginPath();for(let k=0;k<6;k++){const t=al+Math.PI/6+k*Math.PI/3,x=X(hc[0]+2/S3*Math.cos(t)),y=Y(hc[1]+2/S3*Math.sin(t));k?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();
+ g.save();g.clip();g.drawImage(off,0,0,W,W);g.restore();g.lineWidth=2.4*q;g.strokeStyle=col('--ink');g.stroke();
+ if($('unit').checked){g.lineWidth=1.5*q;g.beginPath();g.arc(X(hc[0]),Y(hc[1]),u,0,7);g.stroke()}
+ const r=red(z[0]-hc[0],z[1]-hc[1]);for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const l=rot(2*i+j,S3*j,al);cross(g,X(hc[0]+r[0]+l[0]),Y(hc[1]+r[1]+l[1]),q,i||j?.35:1)}}
+function cross(g,x,y,q,o){g.globalAlpha=o;for(const[c,w]of[[col('--bg'),5],[col('--ink'),2.2]]){g.strokeStyle=c;g.lineWidth=w*q;g.beginPath();g.moveTo(x-8*q,y);g.lineTo(x+8*q,y);g.moveTo(x,y-8*q);g.lineTo(x,y+8*q);g.stroke()}g.globalAlpha=1}
+function paintA(){const W=size(A),g=A.getContext('2d'),u=W/(2*R),q=W/520,X=p=>W/2+u*p[0],Y=p=>W/2-u*p[1];g.fillStyle=col('--bg');g.fillRect(0,0,W,W);const z0=red(z[0],z[1]);
+ for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const l=rot(2*i+j,S3*j,al),c=[z0[0]+l[0],z0[1]+l[1]];if(Math.hypot(...c)>R*1.5+1)continue;g.beginPath();g.arc(X(c),Y(c),u,0,7);g.fillStyle=col('--disk');g.fill();g.strokeStyle=col('--line');g.lineWidth=1.1*q;g.stroke();cross(g,X(c),Y(c),q,1)}
+ const D=P.map(p=>dist(p,z)),far=D.indexOf(Math.max(...D)),r=red(P[far][0]-z[0],P[far][1]-z[1]),c=[P[far][0]-r[0],P[far][1]-r[1]];
+ g.setLineDash([4*q,4*q]);g.strokeStyle=col('--ink');g.lineWidth=1.3*q;g.beginPath();g.moveTo(X(P[far]),Y(P[far]));g.lineTo(X(c),Y(c));g.stroke();g.setLineDash([]);
+ P.forEach((p,k)=>{const big=k==sel||k==hov;g.beginPath();g.arc(X(p),Y(p),(big?7:4.5)*q,0,7);g.fillStyle=k==sel?col('--or'):k==hov?col('--bl'):col('--ink');g.fill();g.lineWidth=1.5*q;g.strokeStyle=col('--bg');g.stroke();if(D[k]>=1){g.beginPath();g.arc(X(p),Y(p),11*q,0,7);g.strokeStyle=col('--ink');g.lineWidth=1.6*q;g.stroke()}});
+ const miss=D.filter(d=>d>=1).length,f=x=>x.toFixed(3);
+ const ok=info.good,put=(i,t)=>{const e=$('v-'+i);if(e.value!=t)e.value=t};
+ put('miss',miss?`misses ${miss} point${miss>1?'s':''}`:'covers every point');put('far',f(D[far]));put('best',f(info.best));put('good',ok>0?(ok<.00005?'< 0.01%':(100*ok).toFixed(ok<.0995?2:1)+'%'):'none');put('share',f(info.share[sel]*2*S3));put('avg',f(2*S3/P.length))}
+let q=0;function draw(){if(q)return;q=requestAnimationFrame(()=>{q=0;paintB();paintA()})}
+let live=0;function change(l){live=l?1:0;map=null;draw();clearTimeout(fine);if(l)fine=setTimeout(()=>{live=0;map=null;draw()},160)}
+const at=(c,e)=>{const b=c.getBoundingClientRect(),u=b.width/(2*R);return[(e.clientX-b.left)/u-R,R-(e.clientY-b.top)/u,u]};
+function near(p){let k=-1,m=16/p[2];P.forEach((r,i)=>{const d=Math.hypot(r[0]-p[0],r[1]-p[1]);if(d<m){m=d;k=i}});return k}
+let drag=null;
+A.onpointerdown=e=>{const p=at(A,e),k=near(p);A.setPointerCapture(e.pointerId);drag={p,k,z:[...z],o:k>=0?[...P[k]]:0};if(k>=0&&k!=sel){sel=k;draw()}};
+A.onpointermove=e=>{const p=at(A,e);if(!drag){const k=near(p);if(k!=hov){hov=k;draw()}return}const d=[p[0]-drag.p[0],p[1]-drag.p[1]];
+ if(drag.k>=0){if(!drag.m&&Math.hypot(...d)*p[2]<4)return;drag.m=1;const c=v=>Math.max(-LIM,Math.min(LIM,v));P[drag.k]=[c(drag.o[0]+d[0]),c(drag.o[1]+d[1])];mark('');change(1)}else{z=[drag.z[0]+d[0],drag.z[1]+d[1]];draw()}};
+let tap=null;A.onpointercancel=()=>drag=null;A.onpointerup=e=>{const g=drag;drag=null;if(!g||g.k>=0)return tap=null;const p=at(A,e);if(Math.hypot(p[0]-g.p[0],p[1]-g.p[1])*p[2]>5)return tap=null;const t=performance.now();if(tap&&t-tap.t<400&&Math.hypot(p[0]-tap.p[0],p[1]-tap.p[1])*p[2]<20){tap=null;if(Math.max(Math.abs(p[0]),Math.abs(p[1]))<=LIM)add([p[0],p[1]])}else tap={t,p}};A.onpointerleave=()=>{if(!drag&&hov>=0){hov=-1;draw()}};
+let db=null;
+B.onpointerdown=e=>{B.setPointerCapture(e.pointerId);db={p:at(B,e),z:[...z]}};B.onpointerup=B.onpointercancel=()=>db=null;
+B.onpointermove=e=>{const p=at(B,e);if(db){z=[db.z[0]+p[0]-db.p[0],db.z[1]+p[1]-db.p[1]];return draw()}if(!map)return;const N=map.N,i=Math.floor((p[0]+R)/(2*R)*N),j=Math.floor((R-p[1])/(2*R)*N),k=i>=0&&j>=0&&i<N&&j<N?map.ix[j*N+i]:-1,h=k==sel?-1:k;if(h!=hov){hov=h;draw()}};
+B.onpointerleave=()=>{if(hov>=0){hov=-1;draw()}};
+for(const c of[A,B])c.onkeydown=e=>{if(c==A&&(e.key=='Delete'||e.key=='Backspace')){e.preventDefault();return del()}const s=e.shiftKey?.1:.02,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(d){z=[z[0]+d[0],z[1]+d[1]];e.preventDefault();draw()}};
+function mark(n){document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set==n))}
+const MAX=40;function count(){$('n').value=P.length;$('less').disabled=P.length<2;$('more').disabled=P.length>=MAX}
+function add(p){if(P.length>=MAX)return;if(!p){let b=-1;for(let i=0;i<25;i++){const c=[(Math.random()*2-1)*1.5,(Math.random()*2-1)*1.5],d=Math.min(...P.map(q=>Math.hypot(q[0]-c[0],q[1]-c[1])));if(d>b){b=d;p=c}}}P.push(p);sel=P.length-1;hov=-1;mark('');count();change()}
+function del(){if(P.length<2)return;P.splice(sel,1);sel=Math.min(sel,P.length-1);hov=-1;mark('');count();change()}
+$('more').onclick=()=>add();$('less').onclick=del;
+function load(n){if(n=='rnd')P=Array.from({length:P?P.length:13},()=>[(Math.random()*2-1)*1.6,(Math.random()*2-1)*1.6]);else P=(n=='bn'?BN:HARD).map(p=>[...p]);sel=n=='hard'?6:0;hov=-1;al=0;$('rot').value=0;$('deg').value='0.0°';mark(n);count();change()}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>load(b.dataset.set));
+$('best').onclick=()=>{live=0;compute();const t=info.bz,r=red(t[0]-z[0],t[1]-z[1]),a=[...z],s=performance.now(),slow=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ (function step(n){const k=slow?Math.min(1,(n-s)/500):1,w=k*k*(3-2*k);z=[a[0]+w*r[0],a[1]+w*r[1]];draw();if(k<1)requestAnimationFrame(step)})(s)};
+$('rot').oninput=e=>{al=e.target.value*Math.PI/180;$('deg').value=(+e.target.value).toFixed(1)+'°';change(1)};$('unit').onchange=draw;
+new ResizeObserver(()=>{map=null;draw()}).observe(A);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);load('hard');
+</script></body></html>

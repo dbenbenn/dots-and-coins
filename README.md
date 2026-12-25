@@ -1,0 +1,37 @@
+# Dots and coins
+
+Draw some dots on a table and cover them with equal coins that do not overlap. Naoki Inaba's puzzle of 2008 asks for a proof that any ten dots can be covered. What is the largest number for which this always works?
+
+**[Status page: all current bounds, with links to the proofs](https://dbenbenn.github.io/dots-and-coins/)**
+
+Each number below is the largest n such that every n points in the plane can be covered in the given way by open disks of radius 1.
+
+| | the disks | at least | at most |
+|---|---|---|---|
+| σ<sub>lattice</sub> | the densest lattice packing, shifted | 12 | 17 |
+| σ<sub>rotlat</sub> | the densest lattice packing, shifted and turned | 13 | 36 |
+| σ | any disjoint disks (the coin puzzle) | 14 | 38 |
+| σ̂ | any disks, every point in exactly one | 18 | 131 |
+
+The status page says who proved each bound and which proofs are checked in Lean.
+
+## Interactive pages
+
+- [39 points that disjoint disks cannot cover](https://dbenbenn.github.io/dots-and-coins/disjoint.html), and an earlier set of [40 points](https://dbenbenn.github.io/dots-and-coins/forty.html)
+- [37 points that no honeycomb of disks covers](https://dbenbenn.github.io/dots-and-coins/turned.html), although three disjoint disks do
+- [132 points that cannot be covered exactly once](https://dbenbenn.github.io/dots-and-coins/exact.html)
+- [The plane of shifts](https://dbenbenn.github.io/dots-and-coins/shifts.html): every way to shift the honeycomb, seen at once
+- [Shortfall and excess](https://dbenbenn.github.io/dots-and-coins/shortfall.html): the idea behind the proof for 13 points
+
+## Contents
+
+- `docs/`: the pages above and their tests; `docs/publish.sh` runs the tests, pushes and waits until the pages are live
+- `search/`: search programs, see [search/README.md](search/README.md)
+
+The paper on 13 points is in [thirteen-points](https://github.com/dbenbenn/thirteen-points).
+
+By David Benbennick, using Claude, an AI model by Anthropic.
+
+## License
+
+[Apache License 2.0](LICENSE)

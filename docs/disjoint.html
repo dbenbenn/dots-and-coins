@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thirty-nine points that disjoint disks cannot cover</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--mut:#666;--line:#9a9a9a;--disk:#ececec;--or:#f47230;--bl:#257de0;--btn:#f1f1f1}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--mut:#a0a0a0;--line:#777;--disk:#2e2e2e;--or:#e76624;--bl:#338ced;--btn:#2c2c2c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}h1{font-size:1.5rem;margin:0 0 4px;text-wrap:balance}p{margin:.5em 0;max-width:70ch}.mut{color:var(--mut)}a{color:var(--bl)}
+canvas{display:block;width:100%;aspect-ratio:3/2;margin-top:12px;box-shadow:0 0 0 1px var(--btn);border-radius:6px;touch-action:none;cursor:default;outline-offset:2px}
+#say{margin:10px 0 2px;font-size:1.15rem;font-weight:650;font-variant-numeric:tabular-nums}#more{margin:0;min-height:3em;font-variant-numeric:tabular-nums}@media(max-width:560px){#more{min-height:4.5em}}
+.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:10px 0}button{font:inherit;color:inherit;background:var(--btn);border:0;border-radius:6px;padding:7px 12px;cursor:pointer}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--bl);outline-offset:2px}label{display:flex;align-items:center;gap:8px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9rem;color:var(--mut)}.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.key .m{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--or);margin-left:4px;margin-right:10px}
+</style></head><body><main>
+<h1>Thirty-nine points that disjoint disks cannot cover</h1>
+<p>Drag the disks so that every point lies inside one. The disks may touch but never overlap, and you can use as many as you like. It cannot be done: some point is always left out. But you can cover any 38 of the 39.</p>
+<canvas id="a" tabindex="0" aria-describedby="help" aria-label="Thirty-nine points and movable unit disks. Arrow keys move the selected disk, N selects the next disk, Delete removes it."></canvas>
+<p id="say" aria-live="polite"></p><p id="more" class="mut"></p>
+<div class="key"><span><i style="background:var(--ink)"></i>covered</span><span><i class="m" style="background:var(--or)"></i>not covered</span></div>
+<div class="bar"><button id="add">Add a disk</button><button id="del">Remove the selected disk</button><button id="undo">Undo</button><button id="reset">Start over</button></div>
+<div class="bar" role="group" aria-label="Examples"><button id="prev" aria-label="Leave out the previous point">&lsaquo;</button><button id="one">Leave out one point</button><button id="next" aria-label="Leave out the next point">&rsaquo;</button><button id="near">Closest to covering all 39</button></div>
+<div class="bar"><label><input id="push" type="checkbox" checked> a dragged disk pushes the others away</label></div>
+<p id="help" class="mut">Click a point to see disjoint disks that cover all the others. Double-click an empty place to add a disk there; drag a disk out of the picture to remove it. With the keyboard: arrow keys move the selected disk (with Shift in tiny steps), N selects the next disk, Delete removes it.</p>
+<h2 style="font-size:1.1rem;margin:1.4em 0 0">What this shows</h2>
+<p>Let σ be the largest number such that every σ points in the plane can be covered by disjoint open disks of radius 1. These 39 points show that σ ≤ 38. Before, there was a <a href="forty.html">set of 40 points</a>, also found by us, and a set of 43 points by <a href="https://arxiv.org/abs/2612.13642">Bundo and Nakai</a>, which showed that σ ≤ 42. In the other direction, σ ≥ 14: every 14 points can be covered, which is also <a href="https://prove2.me/theorems/28b8887c-8127-5f91-8bbe-7e8f0262cd86">proved in Lean</a>.</p>
+<p>That no disjoint disks cover these points is <a href="https://prove2.me/theorems/e868173e-a219-55c4-aa77-49ec68747604">proved in Lean</a>, a language for proofs that a computer checks. The points were found by a computer search. Their coordinates are multiples of 1/2048, and they have no symmetry.</p>
+<p class="mut">“Closest to covering all 39” is the best arrangement we found: every point is within 1.00024 of a center. A point is covered only when its distance is less than 1. If the disks may overlap, but no point may lie in two of them, there is <a href="exact.html">a set of 132 points</a>. If the disks must lie in one honeycomb, <a href="turned.html">37 points</a> cannot be covered. <a href="./">All current bounds</a>. <a href="https://github.com/dbenbenn/dots-and-coins">Source</a>.</p>
+</main><script>
+'use strict';
+const DATA={"P":[[-2057,57],[-1979,-803],[-1937,807],[-1773,-434],[-1670,591],[-1519,43],[-1447,-1015],[-1283,1182],[-1188,-666],[-1186,689],[-1065,137],[-982,-282],[-776,-927],[-676,608],[-646,1219],[-425,-152],[-333,453],[-274,-790],[-41,924],[20,-358],[68,249],[239,-1038],[397,-440],[477,476],[485,1006],[761,40],[833,-724],[951,-1219],[968,984],[1075,393],[1134,-333],[1415,636],[1498,-604],[1576,-1159],[1593,22],[1666,969],[1967,-673],[2027,454],[2057,-107]],"covers":[[[-1.68483,-0.97697],[-1.65201,1.02402],[0.06432,-0.00498]],[[-1.89809,0.35862],[0.06669,-0.01515]],[[-1.9128,-0.26625],[0.07591,-0.05377]],[[-1.86326,0.02464],[0.13676,0.02114]],[[-1.83853,-0.0322],[0.16146,-0.02103]],[[-1.74223,-0.08618],[0.25351,-0.21688],[-0.63117,1.57684]],[[-1.82754,-0.03075],[0.15921,0.19921]],[[-1.77035,0.13176],[0.20616,-0.174]],[[-1.64577,-0.22637],[0.29566,0.25418]],[[-1.77478,0.0225],[0.19757,-0.30904],[-0.50149,1.56484]],[[-1.40851,-0.48206],[-0.46054,1.27903],[0.59063,-0.42247]],[[-1.41882,0.49437],[-0.57831,-1.32047],[0.57313,0.31485]],[[-1.22127,0.30448],[0.74381,-0.06776]],[[-1.47386,0.08122],[0.47939,-0.3488],[-0.1243,1.55796]],[[-1.24174,-0.02008],[0.75766,-0.06987]],[[-1.1749,0.55186],[-0.38201,-1.28428],[0.81168,0.32045]],[[-1.30867,-0.51887],[-0.42385,1.27478],[0.73347,-0.35638]],[[-1.12481,0.15844],[0.87404,0.09001]],[[-1.03173,-0.04472],[0.96748,-0.10142]],[[-0.97376,0.15463],[1.01385,-0.06788]],[[-0.97169,0.15435],[1.00614,-0.14277]],[[-0.49366,0.44755],[1.37057,-0.27683]],[[-0.84561,-0.24842],[0.86798,0.78294],[0.90437,-1.21675]],[[-0.8622,-0.04587],[1.09367,-0.46377],[0.47765,1.43901]],[[-0.91442,0.09492],[1.0511,-0.27496]],[[-0.7175,-0.02227],[1.00646,-1.03619],[1.02256,0.96377]],[[-0.76006,-0.06278],[1.20382,0.31572],[0.54967,-1.5743]],[[-0.77982,-0.16016],[1.17948,0.24138]],[[-0.58367,0.1572],[1.36878,-0.27644]],[[-0.50284,0.27435],[1.40351,-0.33056]],[[-0.78935,-0.16322],[0.95749,0.81077],[0.92756,-1.18903]],[[-0.36462,-0.05094],[1.63516,-0.08207]],[[-0.34567,-0.05109],[1.60108,0.40746],[1.02482,-1.50774]],[[-0.35319,-0.05103],[1.64315,0.07019]],[[-0.62654,-0.01056],[1.11999,-0.98509],[1.09069,1.01472]],[[-0.25791,0.06667],[1.70986,-0.29106]],[[-0.10012,-0.10735],[1.79484,0.53237]],[[-0.09261,0.07385],[1.75007,-0.70371]],[[-1.9398,-0.2687],[0.01055,0.17424],[1.63833,-1.01023]]],"near":[[-1.16153138,0.17023045],[0.82154251,-0.08941941]]};
+const P=DATA.P.map(p=>[p[0]/2048,p[1]/2048]),START=[[-1.32,-.2],[.12,1.25],[.98,-.62]],RX=2.4,RY=1.6,TOUCH=2,MAXD=16;
+const $=i=>document.getElementById(i),A=$('a'),hyp=Math.hypot,copy=C=>C.map(c=>[...c]);
+let C=copy(START),sel=0,hov=-1,out=-1,hist=[],mode='';
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const gaps=C=>{let m=9;for(let i=0;i<C.length;i++)for(let j=0;j<i;j++)m=Math.min(m,hyp(C[i][0]-C[j][0],C[i][1]-C[j][1]));return m};
+const dist=C=>P.map(p=>{let d=99,k=-1;C.forEach((c,i)=>{const e=hyp(p[0]-c[0],p[1]-c[1]);if(e<d){d=e;k=i}});return[d,k]});
+// free place for a disk nearest to t, given the others: t itself, a point on one circle of radius 2, or a crossing of two
+function slide(t,O){const R=TOUCH+1e-9,ok=q=>O.every(o=>hyp(q[0]-o[0],q[1]-o[1])>=TOUCH);if(ok(t))return t;let b=null,m=1e9;const see=q=>{const d=hyp(q[0]-t[0],q[1]-t[1]);if(d<m&&ok(q)){m=d;b=q}};
+ O.forEach((o,i)=>{let x=t[0]-o[0],y=t[1]-o[1],n=hyp(x,y);if(n<1e-9){x=1;y=0;n=1}see([o[0]+x/n*R,o[1]+y/n*R]);
+  for(let j=0;j<i;j++){const p=O[j],u=p[0]-o[0],v=p[1]-o[1],e=hyp(u,v);if(e>=2*R)continue;const h=Math.sqrt(R*R-e*e/4);for(const s of[-1,1])see([o[0]+u/2-s*v/e*h,o[1]+v/2+s*u/e*h])}});return b}
+// disk k is held at t; the others are pushed apart, starting from where they were
+function push(C0,k,t){const C=copy(C0),n=C.length,R=TOUCH+1e-9;C[k]=[...t];
+ for(let it=0;it<4000;it++){let bad=0;for(let i=0;i<n;i++)for(let j=0;j<i;j++){let x=C[i][0]-C[j][0],y=C[i][1]-C[j][1],d=hyp(x,y);if(d>=TOUCH)continue;bad=1;if(d<1e-9){x=1;y=0;d=1}
+   const g=(R-hyp(C[i][0]-C[j][0],C[i][1]-C[j][1]))/d+1e-10,a=i==k?0:j==k?1:.5;C[i][0]+=a*g*x;C[i][1]+=a*g*y;C[j][0]-=(1-a)*g*x;C[j][1]-=(1-a)*g*y}
+  if(!bad)return C}return null}
+function move(C0,k,t){if($('push').checked)return push(C0,k,t);const O=C0.filter((c,i)=>i!=k),q=slide(t,O);if(!q)return null;const C=copy(C0);C[k]=[q[0],q[1]];return C}
+const seen=c=>Math.abs(c[0])<RX+.75&&Math.abs(c[1])<RY+.75;
+function tidy(){const s=C[sel];C=C.filter(seen);sel=Math.max(0,C.indexOf(s))}
+function save(){hist.push([copy(C),sel,out,mode]);if(hist.length>200)hist.shift()}
+function show(D,m,o){save();C=copy(D);sel=0;mode=m;out=o;draw()}
+const leave=i=>show(DATA.covers[i],'one',i);
+function place(t){if(C.length>=MAXD)return;let q=null;if(t)q=slide(t,C);else{const D=dist(C),M=P.filter((p,i)=>D[i][0]>=1);let b=-1e9;
+  for(let i=-24;i<=24;i++)for(let j=-18;j<=18;j++){const c=[i/10,j/10];if(!C.every(o=>hyp(o[0]-c[0],o[1]-c[1])>=TOUCH))continue;const v=M.filter(p=>hyp(p[0]-c[0],p[1]-c[1])<1).length-.01*hyp(...c);if(v>b){b=v;q=c}}}
+ if(!q||!seen(q)){note='There is no room for another disk here.';return draw()}save();C.push(q);sel=C.length-1;mode='';out=-1;draw()}
+let note='';
+function remove(k){if(!C.length)return;save();C.splice(k,1);sel=Math.min(sel,Math.max(0,C.length-1));mode='';out=-1;draw()}
+let q=0;function draw(){if(!q)q=requestAnimationFrame(()=>{q=0;paint()})}
+function paint(){const s=Math.min(2.5,devicePixelRatio||1),W=Math.max(200,Math.round(A.clientWidth*s)),H=Math.round(W/1.5);if(A.width!=W||A.height!=H){A.width=W;A.height=H}
+ const g=A.getContext('2d'),u=W/(2*RX),z=Math.max(.62*s,W/1000),X=p=>W/2+u*p[0],Y=p=>H/2-u*p[1],ink=col('--ink'),bg=col('--bg'),or=col('--or'),bl=col('--bl');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ C.forEach((c,k)=>{g.beginPath();g.arc(X(c),Y(c),u,0,7);g.fillStyle=col('--disk');g.fill()});
+ C.forEach((c,k)=>{const on=k==sel;g.beginPath();g.arc(X(c),Y(c),u-(on?1.1:.6)*z,0,7);g.lineWidth=(on?2.4:1.2)*z;g.strokeStyle=on?bl:col('--line');g.stroke();g.lineWidth=1.6*z;g.beginPath();g.moveTo(X(c)-6*z,Y(c));g.lineTo(X(c)+6*z,Y(c));g.moveTo(X(c),Y(c)-6*z);g.lineTo(X(c),Y(c)+6*z);g.stroke()});
+ const D=dist(C),miss=P.map((p,i)=>i).filter(i=>!(D[i][0]<1));
+ P.forEach((p,i)=>{const m=!(D[i][0]<1);g.beginPath();g.arc(X(p),Y(p),(i==hov?6.5:4.5)*z,0,7);g.fillStyle=m?or:ink;g.fill();g.lineWidth=1.5*z;g.strokeStyle=bg;g.stroke();if(m){g.beginPath();g.arc(X(p),Y(p),(i==hov?11:9)*z,0,7);g.strokeStyle=or;g.lineWidth=1.8*z;g.stroke()}});
+ const n=P.length-miss.length,far=Math.max(...miss.map(i=>D[i][0]));let t=C.length?n+' of '+P.length+' points covered'+(n==P.length-1?': the best possible':''):'No disks',v='';
+ if(note)v=note;else if(C.length&&miss.length)v=(miss.length==1?'The point left out is ':miss.length+' points are left out. The farthest is ')+(far<1.01?far.toFixed(5):far.toFixed(3))+' from the nearest center; it would have to be less than 1.';note='';
+ if($('say').textContent!=t)$('say').textContent=t;$('more').textContent=v;
+ $('del').disabled=!C.length;$('undo').disabled=!hist.length;$('add').disabled=C.length>=MAXD}
+const at=e=>{const b=A.getBoundingClientRect(),u=b.width/(2*RX);return[(e.clientX-b.left)/u-RX,RY-(e.clientY-b.top)/u,u]};
+const pointAt=(p,r)=>{let k=-1,m=r/p[2];P.forEach((a,i)=>{const d=hyp(a[0]-p[0],a[1]-p[1]);if(d<m){m=d;k=i}});return k},diskAt=p=>C.findIndex(c=>hyp(c[0]-p[0],c[1]-p[1])<1);
+let drag=null,tap=null;
+A.onpointerdown=e=>{if(drag||e.button)return;const p=at(e),k=diskAt(p);A.setPointerCapture(e.pointerId);drag={id:e.pointerId,p,k,C0:copy(C),far:0};if(k>=0&&k!=sel){sel=k;draw()}};
+A.onpointermove=e=>{const p=at(e);if(!drag){const h=pointAt(p,e.pointerType=='mouse'?11:0);if(h!=hov){hov=h;draw()}A.style.cursor=h>=0?'pointer':diskAt(p)>=0?'grab':'default';return}if(e.pointerId!=drag.id)return;
+ const x=p[0]-drag.p[0],y=p[1]-drag.p[1];if(!drag.far&&hyp(x,y)*p[2]<4)return;if(drag.k<0){drag.far=1;return}if(!drag.far){drag.far=1;save();mode='';out=-1;hov=-1;A.style.cursor='grabbing'}
+ const N=move(drag.C0,drag.k,[drag.C0[drag.k][0]+x,drag.C0[drag.k][1]+y]);if(N){C=N;draw()}};
+A.onpointerup=e=>{const g=drag;if(!g||e.pointerId!=g.id)return;drag=null;if(g.far){tidy();tap=null;return draw()}const p=at(e),i=pointAt(p,e.pointerType=='mouse'?11:16);if(i>=0){tap=null;return leave(i)}
+ if(g.k>=0)return tap=null;const t=performance.now();if(tap&&t-tap.t<450&&hyp(p[0]-tap.p[0],p[1]-tap.p[1])*p[2]<20){tap=null;place([p[0],p[1]])}else tap={t,p}};
+A.onpointercancel=()=>{if(drag&&drag.far&&drag.k>=0){C=drag.C0;hist.pop()}drag=null;draw()};A.onpointerleave=()=>{if(hov>=0&&!drag){hov=-1;draw()}};
+A.onkeydown=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const s=e.shiftKey?.0005:.02,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];
+ if(d&&C.length){e.preventDefault();const c=C[sel],N=move(C,sel,[c[0]+d[0],c[1]+d[1]]);if(N){save();C=N;mode='';out=-1;tidy();draw()}}
+ else if(e.key=='n'||e.key=='N'){sel=C.length?(sel+1)%C.length:0;draw()}else if(e.key=='Delete'||e.key=='Backspace'){e.preventDefault();remove(sel)}};
+$('add').onclick=()=>place();$('del').onclick=()=>remove(sel);$('undo').onclick=()=>{if(hist.length){[C,sel,out,mode]=hist.pop();draw()}};$('reset').onclick=()=>show(START,'',-1);$('near').onclick=()=>show(DATA.near,'near',-1);
+let last=P.length-1;const step=d=>{last=((out>=0?out:last)+d+P.length)%P.length;leave(last)};$('one').onclick=$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+new ResizeObserver(draw).observe(A);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);draw();
+</script></body></html>
