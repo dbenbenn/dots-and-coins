@@ -6,6 +6,7 @@ if 'PLAYWRIGHT_BROWSERS_PATH' not in os.environ:
 from playwright.async_api import async_playwright
 D = pathlib.Path(__file__).resolve().parent; s = (D/'index.html').read_text()
 for h in set(re.findall(r'(?:href|src|srcset)="([^"]+)"', s)):
+    if h.startswith('#'): assert 'id="%s"' % h[1:] in s, h; continue
     if not h.startswith('http'): assert (D/('index.html' if h == './' else h)).exists(), h; continue
     try: code = urllib.request.urlopen(urllib.request.Request(h.split('#')[0], headers={'User-Agent': 'Mozilla/5.0'}), timeout=30).status
     except Exception as e: code = str(e)

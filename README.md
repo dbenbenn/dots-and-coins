@@ -10,10 +10,10 @@ Each number below is the largest n such that every n points in the plane can be 
 |---|---|---|---|
 | σ<sub>lattice</sub> | the densest lattice packing, shifted | 12 | 17 |
 | σ<sub>rotlat</sub> | the densest lattice packing, shifted and turned | 14 | 36 |
-| σ | any disjoint disks (the coin puzzle) | 14 | 38 |
+| σ | any disjoint disks (the coin puzzle) | 15 | 38 |
 | σ̂ | any disks, every point in exactly one | 18 | 131 |
 
-The status page says who proved each bound and which proofs are checked in Lean.
+The status page says who proved each bound and which proofs are checked in Lean. The bound σ ≥ 15 is proved in Lean with compiled computations (`native_decide`) and is not on prove2.me; σ ≥ 14 is fully checked there.
 
 ## Interactive pages
 
