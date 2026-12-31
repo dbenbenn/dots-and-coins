@@ -1,0 +1,3 @@
+"""spec3.py r s f na nu ns DM : loss at chosen angles (rad): 0 .001 .005 .015 .05 .15 pi/2, no softening"""
+import sys; a_=sys.argv; sys.path[:0]=['exact','box','.']; from pair import *; import time; t0=time.time(); r,s,f=map(float,a_[1:4]); na,nu,ns,DM=map(int,a_[4:8]); LIB.settol(d(1e-3)); LIB.setmask(31); cr,cs=cell(r,f*h0(r)),cell(s,f*h0(s)); M,L=bound(cr,cs,nu,na,8,ns=ns,K=(1,1),P=8,DM=DM); T=sum(L.values()).numpy(); at=lambda v,t:np.interp(t/(2*np.pi)*na,np.arange(na),v)
+print('(%g, %g) cells %s %s na %d nu %d ns %d: loss %s; at .005: %s  %.0fs'%(r,s,'%.6f..%.6f'%cr,'%.6f..%.6f'%cs,na,nu,ns,' '.join('%.2f'%at(T,t) for t in (0,.001,.005,.015,.05,.15,1.5708)),' '.join('%s %.2f'%(k,at(v.numpy(),.005)) for k,v in L.items() if v.max()>0),time.time()-t0),flush=True)

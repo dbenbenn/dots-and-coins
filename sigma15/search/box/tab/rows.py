@@ -1,0 +1,4 @@
+"""rows.py BASE.pt DIR FILE.npz : DIR/T.pt = BASE with Lean's final rows of FILE (a cell or part twice is an error), DIR/T.pt.side.npz with Lean's S; checks that the frozen part is unchanged; prints how much of the table is Lean's own"""
+import sys,os; sys.path.insert(0,'box/tab'); import numpy as np,torch; from leanT import apply
+b,D,f=sys.argv[1:4]; os.makedirs(D,exist_ok=True); T=apply(torch.load(b,weights_only=False),[f]); torch.save(T,D+'/T.pt'); d=np.load(f); K=len(T['NS'])-1; SM=T['SM'].numpy(); n=sum((max(int(SM[i,j]),1)**2 if i>j else max(int(SM[i,j]),1)*(max(int(SM[i,j]),1)+1)//2) for i in range(K) for j in range(i+1)); print('rows of Lean %d of %d (%.2f %%)'%(len(d['ij']),n,100*len(d['ij'])/n))
+ij,p,m=d['ij'],d['part'],d['m']; k=ij[:,1]==0; u,c=np.unique(np.c_[ij[k],p[k]][p[k]%m[k]==0],axis=0,return_counts=True); print('cells (c,0): parts next to the strip s <= .001 with both rows %d, with one %d (must be 0 at the end)'%((c==2).sum(),(c==1).sum()))

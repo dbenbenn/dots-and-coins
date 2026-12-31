@@ -1,0 +1,5 @@
+"""tgram.py r s f na nu ns far : gram.py against pair.bound (LIBR=units)"""
+import os,sys,time; sys.path[:0]=['exact','box','.','box/tab']; os.environ['LIBR']='units'; os.environ['TH']='1'; os.environ['CACHE']='/tmp/u/cache'
+import gram; import pair; from pair import *; LIB.settol(d(1e-3)); LIB.setmask(31); a=sys.argv[1:]; r,s,f=map(float,a[:3]); na,nu,ns,far=map(int,a[3:7]); cr,cs=cell(r,f*h0(r)),cell(s,f*h0(s)); assert gram.cell(r,f*h0(r))==cr
+t=time.time(); Z=gram.Strings([cr,cs],na,nu,ns,far,P=4,DM=6); t1=time.time()-t; t=time.time(); m,l=Z.bound([0],Z,[1]); mp,lp=Z.bound([0],Z,[1],parts=True); t2=time.time()-t; t=time.time(); M,L=bound(cr,cs,nu,na,8,far=bool(far),ns=ns,K=(1,1),P=4,DM=6); t3=time.time()-t; T=sum(L.values()); n=na//2+1
+print(a,'strings %.1fs products %.2fs; old %.1fs | loss mean %.3f max %.3f | largest difference: main %.1e loss %.1e'%(t1,t2,t3,T.mean(),T.max(),(m[0,0].double()-M[:,:,:n]).abs().max(),(l[0,0].double()-T[:n]).abs().max()),'parts',' '.join('%s %.1e'%(k,(lp[k][0,0].double()-L[k][:n]).abs().max()) for k in lp),flush=True)

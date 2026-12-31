@@ -1,0 +1,6 @@
+"""thin bound >= Phi at points inside (exact pieces from export.py's tables through bb15 on point boxes)"""
+import numpy as np,subprocess
+import os; RT=float(os.environ.get("RT","4"));rng=np.random.default_rng(1); N=6000; c=10**rng.uniform(-2.95,-1.31,N); a=np.maximum(RT*c,10**rng.uniform(-2,1.3,N)); a=np.where(rng.random(N)<.3,np.maximum(RT*c,rng.choice([1.4641016,2,4,3.4641016],N)+rng.normal(0,.01,N)),a); t=rng.integers(0,510,N); fr=rng.random(N); phi=(t+fr)*np.pi/1024; b=np.sqrt(a*a+c*c-2*a*c*np.cos(phi)); k=(b<=a)&(b>=c); a,b,c,t=a[k],b[k],c[k],t[k]
+P=np.stack([a,b,c],1); run=lambda x,l,*r:np.array(subprocess.run([x,'box/s5.bin','0','1','8','8','t'],input='\n'.join(l),capture_output=True,text=True).stdout.split(),float)
+v=run('./box/bb15',[' '.join('%.13f %.13f'%(x-1e-11,x+1e-11) for x in p) for p in P]); wa=10**rng.uniform(-6,-1,len(a))*a; wc=10**rng.uniform(-6,-1,len(a))*c; n=rng.integers(0,8,len(a))
+o=run('./box/thin',['%.12f %.12f %.12f %.12f %d %d'%(x-w*.4,x+w*.6,y-z*.6,y+z*.4,max(0,s-m),s+1+m) for x,w,y,z,s,m in zip(a,wa,c,wc,t,n)]); ok=(o<1e8)&(v<1e8); d=(o-v)[ok]; print('boxes',ok.sum(),'below the point bound by more than .2:',(d<-.2).sum(),'quantiles',np.quantile(d,[0,.001,.01,.1,.5,.9]).round(3))

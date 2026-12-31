@@ -1,0 +1,4 @@
+"""splitall.py DIR RMAX M [LEVEL] : pairs of T cells with both lower ends below RMAX get M x M parts with raises of their own (and at least LEVEL); all else unchanged"""
+import sys; ar=sys.argv[:]; sys.path[:0]=['box/tab']; import numpy as np; from state import *; s=State(ar[1]); k=int((s.NS[:-1]<float(ar[2])).sum()); L,P=s.lev.copy(),s.sp.copy(); P[:k,:k]=np.maximum(P[:k,:k],int(ar[3]))
+if len(ar)>4: L[:k,:k]=np.maximum(L[:k,:k],int(ar[4]))
+print(k,'T cells'); v=s.Z[:4,:4].mean(-1); s.apply(L,P); print('raise of the T cells below .012 before\n',v,'\nnow, mean of parts\n',[[round(float(s.sub[max(i,j),min(i,j)].mean()),2) for j in range(4)] for i in range(4)]); print('first part of (0,0): mean %.2f, by step 0-100-341-600-1024'%s.sub[0,0][0,0].mean(),[round(float(s.sub[0,0][0,0][a:b].mean()),2) for a,b in ((0,100),(100,341),(341,600),(600,1024))])

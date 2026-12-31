@@ -1,0 +1,6 @@
+"""tol.py "(f,na,nu,ns,far)" R S : arcs visited per cell and loss by source, for the tolerance TOL (a region is split when its weighted error is above it) and the largest depth DM"""
+import sys,os,shutil; sys.path[:0]=['box/tab']; os.environ['CACHE']='/tmp/tolc%d'%os.getpid(); from gram2 import *; torch.set_num_threads(2); FL.cellstr.restype=ctypes.c_long; FL.cellstr.argtypes=[d,d]+[ctypes.c_int]*8+[ctypes.c_void_p]*2; FL.settol.argtypes=[d]
+f,na,nu,ns,far=eval(sys.argv[1]); r,s=map(float,sys.argv[2:4]); A,B=cell(r,f*h0(r)),cell(s,f*h0(s)); print('(%g, %g)'%(r,s),sys.argv[1])
+for DM,tol in ((2,1e-3),(3,1e-3),(4,1e-3),(5,1e-3),(4,3e-3),(6,3e-3),(6,6e-3),(6,1e-2),(6,2e-2),(6,4e-2),(8,1e-2),(8,2e-2),(6,1e-1)):
+    os.environ['TOL']=str(tol); FL.settol(tol); buf=np.zeros(200*NF*na,np.int16); w=np.zeros(1000); q=[sum(FL.cellstr(*c,k,nu,na,ns,far,8,DM,11,P_(buf),P_(w))*4 for k in range(1,nu,4))/(2 if far else 4) for c in (A,B)]; shutil.rmtree(CACHE); os.makedirs(CACHE); Z=Strings([A,B],na,nu,ns,far,P=8,DM=DM); L=Z.bound([0],Z,[1],parts=True)[2]; print('  DM %d TOL %-6g arcs %5.0fk %5.0fk  loss %.2f max %.2f:'%(DM,tol,q[0]/1e3,q[1]/1e3,sum(float(v.mean()) for v in L.values()),(sum(v[...,:na//2] for v in L.values())).max()),' '.join('%s %.2f'%(k,float(v.mean())) for k,v in L.items()),flush=True)
+shutil.rmtree(CACHE)

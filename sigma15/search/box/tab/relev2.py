@@ -1,0 +1,2 @@
+"""relev2.py DIR : one-off, 27 December, night: pairs with both distances beyond 20 at the settings of DE: level 2 for |r - s| < 4.3 (parts at least 4 there), else 1"""
+import sys; sys.path[:0]=['box/tab']; from state import *; s=State(sys.argv[1]); a=s.NS[:-1]; R,S=np.maximum.outer(a,a),np.minimum.outer(a,a); L,P=s.lev.copy(),s.sp.copy(); m=s.cl=='DE'; near=R-S<4.3; L[m]=np.where(near,2,1)[m]; P[m&near]=np.maximum(P,4)[m&near]; s.lev[m]=-1; f=sys.argv[1]+'/sat.npy'; sat=np.load(f); sat[m]=False; np.save(f,sat); print(m.sum()//2,'pairs',flush=True); s.apply(L,P)

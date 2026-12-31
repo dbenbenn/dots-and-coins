@@ -1,0 +1,4 @@
+"""cmp.py : main part and losses of ends.so (LIBR=ends) or units.so (LIBR=units) for a few pairs, side by side by hand; budget-free"""
+import sys; sys.path[:0]=['exact','box','.']; from pair import *; import time; LIB.settol(d(float(os.environ.get('TOL','1e-3')))); LIB.setmask(int(os.environ.get('MK','31')))
+for r,s,f,na,nu,ns in ((3.1,2.3,1,1024,8,1),(2.0001,3.0,1,1024,16,1),(1.2,.7,1,512,16,1),(6.3,5.1,2,512,8,1),(20.3,11.7,2,512,8,1),(40.2,31.,4,256,4,1),(.02,.03,2,256,32,6)):
+    t0=time.time(); M,L=bound(cell(r,f*h0(r)),cell(s,f*h0(s)),nu,na,8,far=max(r,s)>4,ns=ns,K=(1,1),P=int(os.environ.get('PN','8')),DM=6); m=M.mean((0,1)).numpy(); print('(%g, %g)'%(r,s),'main',' '.join('%.3f'%m[int(x*na)] for x in (.01,.05,.11,.2,.37)),'| max loss %.2f:'%sum(L.values()).max(),' '.join('%s %.3f'%(k,v.max()) for k,v in L.items()),'%.1fs'%(time.time()-t0),flush=True)

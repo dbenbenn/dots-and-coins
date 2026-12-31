@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# loop5.sh DIR START K SECS "LAMBDA1 LAMBDA2 ..." : rounds of adapt2.py (weights from START), cost, training on bosgame (lround.sh), wts.py and branch and bound (bb.sh) at the target BT (default .3), whose unresolved boxes go into the next round; certificates DIR/uK.pt, DIR/u(K+1).pt, ...
+set -e; cd ~/claude/disk42-search/fifteen; export TSOFT=${TSOFT:-.2} TH=8 LR=${LR:-.0015} REMOTE=${REMOTE:-0} SLOSS=.5 NODES=old POOL=${POOL:-60000}; D=$1; c=$2; k=$3
+for a in $5; do echo "=== u$k: from $c lambda $a $(date +%H:%M)"; ./py box/tab/adapt2.py $D $D/$c $a; ./py box/tab/kcost.py $D | rg "kernel"; bash box/tab/lround.sh $D $c u$k $4 ${T0:-.04} ${T1:-.02} | rg -v "corners, mean"; ./py box/tab/wts.py $D $D/u$k .1 ; bash box/tab/bb.sh $D $D/u$k ${BT:-.3} 100 8; c=u$k; k=$((k+1)); done

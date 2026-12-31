@@ -1,0 +1,4 @@
+"""scaleT.py T.pt FAR NEAR OUT.pt : what-if bound (not proved): the losses of T relative to T40 scaled by FAR for pairs with a distance >= 9, by NEAR for the rest; unchanged when a distance is < .03 (T40 is not converged there)"""
+import sys,torch,numpy as np; a=sys.argv; A,b=[torch.load(f,weights_only=False) for f in (a[1],'T40.pt')]; F,N=float(a[2]),float(a[3]); x=A['NS']; y=b['NS']; i=np.clip(np.searchsorted(y,x,'right')-1,0,len(y)-2); t=torch.tensor((x-y[i])/(y[i+1]-y[i])); P=torch.zeros(len(x),len(y),dtype=torch.float64); I=torch.arange(len(x)); P[I,i]=1-t; P[I,i+1]+=t
+Qb=torch.einsum('ip,pqk,jq->ijk',P,b['Q'],P); ZE=A['ZE']; lo=ZE[:-1]//32; hi=(ZE[1:]-1)//32; Zb=torch.stack([b['Z'][...,l:h+1].max(-1).values for l,h in zip(lo,hi)],-1)[i][:,i]
+f=torch.tensor(x>=9); s=torch.tensor(x<.03); w=torch.full((len(x),)*2,N,dtype=torch.float64); w[f]=F; w[:,f]=F; w[s]=1; w[:,s]=1; w=w[...,None]; torch.save({**A,'Q':w*A['Q']+(1-w)*Qb,'Z':w*A['Z']+(1-w)*Zb},a[4])

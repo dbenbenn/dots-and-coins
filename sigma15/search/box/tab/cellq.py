@@ -1,0 +1,5 @@
+"""cellq.py SETTING RMIN RMAX : own losses of the cells of distances at a setting, from the cached strings: sum over the strings of weight |K| x mean of dl (partial sums) and of rs + up; outliers = cells far above the median of their neighbors"""
+import sys; sys.path[:0]=['box/tab']; from grid import *; st=eval(sys.argv[1]); a,b=map(float,sys.argv[2:4]); g=Grid(np.load('box/tab/g2/NS.npy')); c,_=g.cells(st[0]); Z=Strings(c,*st[1:4],int(st[6]=='F'),P=st[5],DM=st[4],run=False); dn=disk.readdone(Z.file,len(c)); I=[i for i in range(len(c)) if dn[i] and c[i,0]>=a and c[i,1]<=b]; BB=range(3,Z.nu,8); w=np.concatenate([8*Z.W[k]*[abs(KM[l//Z.ns,t,t]) for t,l in Z.sl[k]] for k in BB]); q=2.**-Z.Q; o=[]
+for i in I: m=np.concatenate([np.asarray(Z.m[i,Z.of[k]:Z.of[k+1]])[:,[2,5,6]].astype(float).mean(-1) for k in BB])*q; o.append(((w*m[:,0]).sum(),(w*(m[:,1]+m[:,2])).sum()))
+o=np.array(o); print(len(I),'cells of',len(c)); k=10; med=np.array([np.median(o[max(0,i-k):i+k+1],0) for i in range(len(o))])
+for i in np.argsort(-(o/med).max(1))[:40]: print('[%.5f, %.5f] dl %.2f (median near %.2f)  rs+up %.3f (%.3f)'%(*c[I[i]],o[i,0],med[i,0],o[i,1],med[i,1]))

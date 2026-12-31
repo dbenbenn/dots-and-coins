@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# python with numpy, scipy, wgpu, highspy, matplotlib and the Vulkan loader
+export LD_LIBRARY_PATH=/nix/store/7c3l00g8sp15iqkxswis78c8qgcgabm1-vulkan-loader-1.4.341.0/lib:/run/opengl-driver/lib OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=${OMP_NUM_THREADS:-2}
+P=$(dirname $0)/.pyenv; [ -x $P/bin/python3 ] || nix-build -o $P -E 'with import <nixpkgs> {}; python3.withPackages(p:[p.numpy p.scipy p.wgpu-py p.highspy p.matplotlib p.torch])' >/dev/null
+exec $P/bin/python3 -u "$@"

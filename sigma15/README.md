@@ -8,6 +8,8 @@ No mathematician outside this project has reviewed the proof.
 
 ## The argument in brief
 
+An informal account of what is new against 14 points: [Fifteen points: credit for every neighbor](https://dbenbenn.github.io/dots-and-coins/fifteen.html).
+
 As for 13 and 14 points, suppose that no shifted and turned copy of the hexagonal packing of unit disks covers the points, and average over all rotations (the method of P. Perrault's proof for 12 points, [arXiv:2612.16399](https://arxiv.org/abs/2612.16399)). The inequality for 14 points fails for some sets of 15 points. The new one counts, for a point and a direction, how many of the other points ("partners") have a region reaching the unit circle (M) and reaching a given level beyond it (N), and replaces the indicator of N ≥ 1 by a quadratic in M and N that lies below it for all counts that can occur. A quadratic in counts is a sum over pairs of partners, so the inequality becomes a sum over triangles of points. Three families of numbers are then needed (`Solutions/Sigma15/Defs.lean`, structure `Facts`):
 
 - `one`: an upper bound S(r) for the mean contribution of one partner at distance r;
@@ -26,9 +28,10 @@ As for 13 and 14 points, suppose that no shifted and turned copy of the hexagona
 | `generated/pairs/` | 245 files of pairs for `pair` (`Str*`, `One*`), their sets and grids |
 | `generated/final/` | tables, triangle check (`Tri*`, `Fine`), assembly (`Par*`, `Use*`, `PairAll`, `Final`), and `Fifteen.lean` with the theorem |
 | `tools/` | the programs that wrote the generated files and ran them (`store/final.sh` is the last step) |
+| `search/` | how the proof was found: floating-point searches, training of the certificate, notes (not part of the proof) |
 | `audit/` | list of axioms; kernel replay of the finished environment (`Replay.lean`, `replay.log.gz`) |
 
-The generated files read data by absolute paths of the machine they ran on (`/tmp/sigma15-native/...`); the paths must be changed to run them elsewhere. The data are in the release [`sigma15-proof`](https://github.com/dbenbenn/dots-and-coins/releases/tag/sigma15-proof) (checksums: `SHA256SUMS`): `sigma15-tables.tar.zst` (nodal values, index, certificate, runs, plan) and `sigma15-rows.tar.zst` (the rows that the pair files produced and the final table is made of). The certificate was found by floating-point training, which is not part of the proof and not included.
+The generated files read data by absolute paths of the machine they ran on (`/tmp/sigma15-native/...`); the paths must be changed to run them elsewhere. The data are in the release [`sigma15-proof`](https://github.com/dbenbenn/dots-and-coins/releases/tag/sigma15-proof) (checksums: `SHA256SUMS`): `sigma15-tables.tar.zst` (nodal values, index, certificate, runs, plan) and `sigma15-rows.tar.zst` (the rows that the pair files produced and the final table is made of). The certificate was found by floating-point training, which is not part of the proof; those programs, their logs and the working notes are in `search/`.
 
 Mathlib and the other dependencies are at the revisions of `lake-manifest.json`; the modules are named as in a workspace with `Solutions/` and `Definitions/` at its root.
 

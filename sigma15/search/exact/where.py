@@ -1,0 +1,6 @@
+"""where.py BUDGETS.npz r f na nu : at which angle a pair fails, by term, error terms on/off"""
+import sys; sys.path[:0]=['exact','box','.']; from pair import *; Z=np.load(sys.argv[1]); LIB.settol(d(1e-3)); th=np.arange(1,1025)*np.pi/1024
+n_=np.argmin(abs(Z['P'][:,2]-float(sys.argv[2]))); r,s=Z['P'][n_][2:]; ph=Z['phi'][n_]; ex=Z['ex'][n_]; f=float(sys.argv[3]); na,nu=int(sys.argv[4]),int(sys.argv[5]); cr,cs=cell(r,f*h0(r)),cell(s,f*h0(s)); print('(%.4f, %.4f) cells %s %s f %g na %d nu %d'%(r,s,np.round(cr,4),np.round(cs,4),f,na,nu))
+for m,P,DM in ((0,8,6),(31,8,6),(31,16,8)):
+    LIB.setmask(m); M,L=bound(cr,cs,nu,na,8,K=(1,1),P=P,DM=DM); p,t=(r-cr[0])/(cr[1]-cr[0]),(s-cs[0])/(cs[1]-cs[0]); T=sum(L.values()); mn=((1-p)*(1-t)*M[0,0]+(1-p)*t*M[0,1]+p*(1-t)*M[1,0]+p*t*M[1,1]).numpy(); y=th/(2*np.pi)*na; k=np.floor(y).astype(int); g=y-k; at=lambda v:(1-g)*np.asarray(v)[k%na]+g*np.asarray(v)[(k+1)%na]
+    v=at(mn)+at(T)-ex+(.3+ph)/3; v=np.where(np.isnan(v),-9,v); j=v.argmax(); print('  mask %2d P %d: worst %.2f at angle %.4f (%.2f deg), third side %.3f, budget %.2f, main - exact %.2f; '%(m,P,v[j],th[j],th[j]*57.29578,np.sqrt(r*r+s*s-2*r*s*np.cos(th[j])),(-.3-ph[j])/3,at(mn)[j]-ex[j]),' '.join('%s %.2f'%(a,at(z)[j]) for a,z in L.items()),flush=True)

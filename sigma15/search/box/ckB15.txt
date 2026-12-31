@@ -1,0 +1,5 @@
+== target -1.5
+0 subtrees, 741854 leaves before, 1s
+target -1.5: subtrees done 0 (-nan%), leaves 0, unresolved 0, evaluations 0, 1s => estimate -nan leaves in all, -nan unresolved
+thin, target -1.5: roots done 76800 of 76800 (100.0%), leaves 204384, unresolved 108563, 0s => estimate 2.04e+05 leaves, 1.09e+05 unresolved
+  unresolved: bound -1.441 a [0.0010000,0.0010000] c [0.000500,0.000502] phi [2,3]/1024

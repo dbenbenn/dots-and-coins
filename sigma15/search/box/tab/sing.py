@@ -1,0 +1,4 @@
+"""sing.py R : own dl of cells ending or starting at R (tangency), by width and depth"""
+import sys; sys.path[:0]=['box/tab']; from gram2 import *; R=float(sys.argv[1]); C=[(R-w,R-g) for w,g in ((.0015,0),(.0008,0),(.0004,0),(.0002,0),(.0001,0),(.00003,0),(.000001,0),(.0015,.0008),(.0015,.0004),(.0008,.0004),(.0004,.0002),(.0004,.0001),(.0002,.0001),(.0002,.00005),(.0001,.00003))]+[(R,R+w) for w in (.0015,.003)]
+for DM,PN in ((6,8),(8,8),(6,16)):
+    Z=Strings(C,1024,32,2,0,P=PN,DM=DM); BB=range(3,Z.nu,8); w=np.concatenate([8*Z.W[k]*[abs(KM[l//Z.ns,t,t]) for t,l in Z.sl[k]] for k in BB]); q=2.**-Z.Q; print('DM %d PN %d: '%(DM,PN)+' '.join('[%+.5f,%+.5f] %.2f/%.1f;'%(c[0]-R,c[1]-R,*((w[:,None]*np.concatenate([np.asarray(Z.m[i,Z.of[k]:Z.of[k+1]])[:,[2,5]].astype(float).mean(-1) for k in BB])*q).sum(0))) for i,c in enumerate(C)),flush=True)

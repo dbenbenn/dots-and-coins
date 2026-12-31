@@ -1,0 +1,3 @@
+"""relev.py DIR : one-off after the new far settings (27 December, evening): all DD pairs and the DC pairs above level 1 are computed anew. DD: level 3 for both distances below 17.5, 2 below 27.5 or for |r - s| < 4.3, else 1"""
+import sys; sys.path[:0]=['box/tab']; from state import *; s=State(sys.argv[1]); a=s.NS[:-1]; R,S=np.maximum.outer(a,a),np.minimum.outer(a,a); L,P=s.lev.copy(),s.sp.copy(); c=s.cl; dd=c=='DD'; new=np.where(R<17.45,3,np.where((R<27.45)|(R-S<4.3),2,1)); L[dd]=new[dd]; P[dd&(R<27.45)]=np.maximum(P,4)[dd&(R<27.45)]; m=dd|((c=='DC')&(L>=2)); s.lev[m]=-1
+f=sys.argv[1]+'/sat.npy'; sat=np.load(f); sat[m]=False; np.save(f,sat); print(m.sum()//2,'pairs to compute',flush=True); s.apply(L,P)

@@ -1,0 +1,5 @@
+"""cut.py T.pt R0 OUT.pt : the smooth bound for the hybrid inequality: no pair term when a distance is beyond R0; there the one-distance term is 2 a0 (M - N) / 13. Double node at R0."""
+import sys; sys.path[:0]=['box','.']; import numpy as np,torch,phi; T,R0,out=sys.argv[1],float(sys.argv[2]),sys.argv[3]; d=torch.load(T,weights_only=False); NS=d['NS']
+i=int(np.searchsorted(NS,R0)); assert abs(NS[i]-R0)<1e-9 or not print('R0 moved to',NS[i]); R0=float(NS[i]); k=i+1; K=k+2; Q=torch.zeros(K,K,d['Q'].shape[2],dtype=d['Q'].dtype); Q[:k,:k]=d['Q'][:k,:k]; Z=torch.zeros(K,K,d['Z'].shape[2],dtype=d['Z'].dtype); Z[:k-1,:k-1]=d['Z'][:k-1,:k-1]
+z=np.load(T+'.side.npz'); g,s=z['g'],z['s']; m=g<=R0; far=np.unique(np.r_[R0+1e-7,g[g>R0+1e-6]]); a0=phi.q12[:,0].copy(); assert a0.max()<=1+1e-9; phi.q12[:]=0; phi.q12[:,1]=-a0; phi.q12[:,2]=a0; f=phi.one_side(far,16,2048,1,2)
+torch.save({**d,'Q':Q,'Z':Z,'NS':np.r_[NS[:k],R0+1e-7,56.]},out); np.savez(out+'.side.npz',g=np.r_[g[m],far],s=np.r_[s[m],f],c=z['c']); print('R0 %.4f, %d nodes; one-distance term beyond R0 between %.3f and %.3f (just inside: %.3f)'%(R0,K,f.min(),f.max(),s[m][-1]))

@@ -1,0 +1,25 @@
+pairs of cells 19, comparisons 152400; below the true value by more than .03: 0; least (bound - true) 0.0004 at (np.float64(0.846), np.float64(0.9172), np.float64(8.0), np.float64(256.0), np.float64(4.0), np.float64(0.85276), np.float64(0.27365), np.float64(1.13778)) ; median of least per point 0.616; mean loss 2.86
+   digits of 4 bits: added mean 0.893, median of max over angles 1.548, largest 5.349
+   digits of 6 bits: added mean 0.215, median of max over angles 0.364, largest 1.241
+   digits of 8 bits: added mean 0.052, median of max over angles 0.092, largest 0.293
+   digits of 10 bits: added mean 0.013, median of max over angles 0.023, largest 0.073
+pairs of cells 18, comparisons 148400; below the true value by more than .03: 0; least (bound - true) 0.0270 at (np.float64(3.4681), np.float64(3.4681), np.float64(0.5), np.float64(2048.0), np.float64(22.0), np.float64(0.29849), np.float64(0.05515), np.float64(0.80996)) ; median of least per point 1.183; mean loss 3.42
+   digits of 4 bits: added mean 1.201, median of max over angles 1.233, largest 6.753
+   digits of 6 bits: added mean 0.294, median of max over angles 0.294, largest 1.676
+   digits of 8 bits: added mean 0.072, median of max over angles 0.071, largest 0.421
+   digits of 10 bits: added mean 0.018, median of max over angles 0.018, largest 0.104
+pairs of cells 20, comparisons 163200; below the true value by more than .03: 0; least (bound - true) 0.1724 at (np.float64(1.4681), np.float64(2.004), np.float64(0.5), np.float64(2048.0), np.float64(22.0), np.float64(0.93426), np.float64(0.0), np.float64(0.12683)) ; median of least per point 0.996; mean loss 6.13
+   digits of 4 bits: added mean 1.864, median of max over angles 1.533, largest 7.130
+   digits of 6 bits: added mean 0.466, median of max over angles 0.368, largest 1.857
+   digits of 8 bits: added mean 0.113, median of max over angles 0.087, largest 0.445
+   digits of 10 bits: added mean 0.028, median of max over angles 0.022, largest 0.112
+pairs of cells 19, comparisons 152800; below the true value by more than .03: 0; least (bound - true) 0.0091 at (np.float64(0.7192), np.float64(1.1095), np.float64(4.0), np.float64(256.0), np.float64(8.0), np.float64(0.73344), np.float64(0.98586), np.float64(0.9052)) ; median of least per point 0.987; mean loss 2.97
+   digits of 4 bits: added mean 1.015, median of max over angles 1.507, largest 6.991
+   digits of 6 bits: added mean 0.246, median of max over angles 0.357, largest 1.615
+   digits of 8 bits: added mean 0.059, median of max over angles 0.084, largest 0.378
+   digits of 10 bits: added mean 0.015, median of max over angles 0.021, largest 0.097
+pairs of cells 20, comparisons 176400; below the true value by more than .03: 0; least (bound - true) 0.0000 at (np.float64(0.9778), np.float64(0.9294), np.float64(4.0), np.float64(512.0), np.float64(8.0), np.float64(0.0), np.float64(1.0), np.float64(1.12738)) ; median of least per point 0.875; mean loss 3.86
+   digits of 4 bits: added mean 1.316, median of max over angles 1.480, largest 7.430
+   digits of 6 bits: added mean 0.320, median of max over angles 0.353, largest 1.815
+   digits of 8 bits: added mean 0.078, median of max over angles 0.085, largest 0.446
+   digits of 10 bits: added mean 0.019, median of max over angles 0.021, largest 0.112

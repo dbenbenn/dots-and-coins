@@ -1,0 +1,2 @@
+"""relev4.py DIR : one-off, 28 December: pairs beyond 20 with |r - s| < 4.3 at level 3 (4096 tiles)"""
+import sys; sys.path[:0]=['box/tab']; from state import *; s=State(sys.argv[1]); a=s.NS[:-1]; R,S=np.maximum.outer(a,a),np.minimum.outer(a,a); L,P=s.lev.copy(),s.sp.copy(); m=(s.cl=='DE')&(R-S<4.3); L[m]=np.maximum(L,3)[m]; P[m&(R-S<.6)]=8; f=sys.argv[1]+'/sat.npy'; sat=np.load(f); sat[m]=False; np.save(f,sat); print((L!=s.lev).sum()//2,'pairs',flush=True); s.apply(L,P)

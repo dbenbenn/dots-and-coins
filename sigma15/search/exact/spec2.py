@@ -1,0 +1,3 @@
+"""spec2.py r s f na nu ns DM mask : loss near angle 0, by term"""
+import sys; a_=sys.argv; sys.path[:0]=['exact','box','.']; from pair import *; r,s,f=map(float,a_[1:4]); na,nu,ns,DM,mask=map(int,a_[4:9]); LIB.settol(d(1e-3)); LIB.setmask(mask); cr,cs=cell(r,f*h0(r)),cell(s,f*h0(s)); M,L=bound(cr,cs,nu,na,None,ns=ns,K=(1,1),P=8,DM=DM,SF=1.3 if mask else 0.); T=sum(L.values()).numpy(); at=lambda v,t:np.interp(t/(2*np.pi)*na,np.arange(na),v)
+print('(%g, %g) f %g na %d nu %d ns %d DM %d mask %2d: loss at angle 0 .005 .02 .1: %s; terms at .005: %s'%(r,s,f,na,nu,ns,DM,mask,' '.join('%.2f'%at(T,t) for t in (0,.005,.02,.1)),' '.join('%s %.2f'%(k,at(v.numpy(),.005)) for k,v in L.items() if v.max()>0)),flush=True)
