@@ -1,0 +1,6 @@
+/-- both ends of the record `g` are linear, with the hints of the disk record `h` -/
+def LR (F : Fmt) (C : Cell) (S : Set (PQ × ℝ × ℝ)) (g h : ℕ) : Prop :=
+  ∃ ks ke, endOK (rf h 49 125) ks = true ∧ endOK (rf h 174 125) ke = true ∧ gsl g = (endP (rf h 49 125) ks).lo ∧ gsh g = (endP (rf h 49 125) ks).hi ∧
+    gel g = (endP (rf h 174 125) ke).lo ∧ geh g = (endP (rf h 174 125) ke).hi ∧
+    ∀ y u v, (y, u, v) ∈ S → ∀ p ∈ Set.Icc (0 : ℝ) 1, |gzs F C g p y - posE (rf h 49 125) u v p / F.T| ≤ ks / F.T ∧ |gze F C g p y - posE (rf h 174 125) u v p / F.T| ≤ ke / F.T
+

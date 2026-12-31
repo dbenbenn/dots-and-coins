@@ -1,0 +1,3 @@
+# Tests of the compiled string program (`Sx P*.lean`)
+Copy these files into `../bench2/` with `DataF.lean`, `DataN.lean` of `../bench/`, then `./go.sh Q1` (timing, comparison with the stored strings) or `./go.sh Q2` and `./Q2.exe G n [x]` (brute force).
+`Q2` tests each claim by itself against geometry in floating point: no arc where a record says so; linear ends within their own allowance; ranges; and for every single box, at the distances p = 0, .3, 1, the four strings against the mean digits of a `G x G` grid of points (is there an admissible `E`, `rho`?). With `dl`, `rs` halved the test must fail (it does). `x`: 13 other cells, r = .01 to 55 (`Q2_cells.out`).

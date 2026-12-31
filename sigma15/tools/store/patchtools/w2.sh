@@ -1,0 +1,2 @@
+# w2.sh SECONDS N PATTERN FILE.. : wait for N new matching lines; print only the new ones
+c(){ rg --no-filename -- "$P" "$@" | sort > /tmp/sigma15-native/.w.$1x; }; S=$1; N=$2; P=$3; shift 3; g(){ rg --no-filename -- "$P" "$@" | sort; }; a=$(g "$@"); for ((i=0;i<S;i+=10)); do sleep 10; b=$(g "$@"); d=$(comm -13 <(echo "$a") <(echo "$b")); [ "$(grep -c . <<<"$d")" -ge $N ] && break; done; date +%H:%M; echo "$d" | cut -c1-140

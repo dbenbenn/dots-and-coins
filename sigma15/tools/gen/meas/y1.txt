@@ -1,0 +1,8 @@
+0 32_2_1_2f64n n 1024 K 4 k 2, 2 dm 10 tol 300 | 1.49-1.4937 x 3.91e-06-0.001 | T -0.12 Lean 0.10 above T: mean 0.331 max 1.47 share 0.93 | loss mean 0.10 | s 1.9 396.3 14.5 RANGE
+missing ['4', '/tmp/sigma15-native/gen/B64_6_1_1f64n.txt', '/tmp/sigma15-native/gen/B64_6_1_1f64n.txt', '1', '8', '4', '2048', '1474405423']
+1 32_2_1_2f64n n 1024 K 4 k 8, 4 dm 10 tol 1000 | 4.98-4.995 x 3.91e-06-0.001 | T 5.58 Lean 4.74 above T: mean 0.000 max -0.38 share 0.00 | loss mean 4.91 | s 11.9 417.3 11.9 RANGE
+missing ['5', '/tmp/sigma15-native/gen/B64_6_1_1f64n.txt', '/tmp/sigma15-native/gen/B64_6_1_1f64n.txt', '1', '9', '4', '2048', '1474405423']
+2 32_2_1_2f64n n 1024 K 4 k 8, 4 dm 10 tol 1000 | 20-20.016 x 3.91e-06-0.001 | T 5.38 Lean 4.84 above T: mean 0.000 max -0.16 share 0.00 | loss mean 4.88 | s 29.6 387.7 12.3 RANGE
+missing ['6', '/tmp/sigma15-native/gen/B32_2_1_2f64n.txt', '/tmp/sigma15-native/gen/B32_2_1_2f64n.txt', '1', '10', '4', '2048', '1474405423']
+3 32_2_1_2f64n n 1024 K 4 k 8, 4 dm 10 tol 1000 | 45-45.016 x 3.91e-06-0.001 | T 6.83 Lean 5.73 above T: mean 0.000 max -0.61 share 0.00 | loss mean 5.84 | s 60.6 385.7 13.0 
+missing ['7', '/tmp/sigma15-native/gen/B32_2_1_2f64n.txt', '/tmp/sigma15-native/gen/B32_2_1_2f64n.txt', '1', '10', '4', '2048', '1474405423']

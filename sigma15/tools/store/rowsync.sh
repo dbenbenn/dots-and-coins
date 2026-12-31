@@ -1,0 +1,4 @@
+# finished files of both machines -> /home (kept over a reboot), about once an hour by hand
+K=~/claude/disk42-search/fifteen-run; mkdir -p $K/{lib,row}
+rsync -a --include='One*.olean' --include='Str*.olean' --include='*.key' --include='*.row' --exclude='*' /tmp/sigma15-native/fin/lib/ $K/lib/; rsync -a --include='*.key' --include='*.row' --exclude='*' /tmp/sigma15-native/fin/row/ $K/row/
+rsync -a --include='One*.olean' --include='Str*.olean' --exclude='*' beelink:jobs/sigma15-pairs-b/lib/ $K/lib/; rsync -a --include='*.key' --include='*.row' --exclude='*' beelink:jobs/sigma15-pairs-b/row/ $K/row/ 2>/dev/null; mkdir -p $K/srun; rsync -a --include='SRun*.olean' --include='SFix*.olean' --include='SAll.olean' --include='StoreRuns1.olean' --exclude='*' beelink:jobs/sigma15-srun/lib/ $K/srun/; ls $K/lib | rg -c One; ls $K/srun | wc -l

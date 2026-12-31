@@ -1,0 +1,5 @@
+SigmaFifteen.fifteen : 15 ≤ BundoNakai.sigma
+def BundoNakai.sigma : ℕ∞ :=
+sSup {k | ∃ n, k = ↑n ∧ ∀ (X : Finset BundoNakai.Plane), X.card = n → BundoNakai.CoverableByDisjointUnitDisks X}
+native_decide axioms: 1711; others: [propext, Classical.choice, Quot.sound]
+native axioms that are not an equation: []

@@ -1,0 +1,48 @@
+BA3   touch r 0.31      s 0.30925   | L - T0 mean  0.11 max  1.85 | above T1 mean 0.047 max  1.75 share 0.14 | L - T0 at steps 1.82 1.84 1.85 1.84 1.71 1.26 0.61 0.20 | dl 0.002 0.022
+BB1   touch r 0.68      s 0.6783333 | L - T0 mean  0.01 max  0.13 | above T1 mean 0.000 max -0.02 share 0.00 | L - T0 at steps -0.05 -0.03 0.11 0.13 0.01 -0.02 0.01 0.03 | dl 0.001 0.001
+BB1   near  r 0.8109091 s 0.7965909 | L - T0 mean  0.01 max  0.09 | above T1 mean 0.000 max -0.06 share 0.00 | L - T0 at steps -0.22 -0.22 -0.01 0.09 -0.01 0.03 0.03 0.03 | dl 0.001 0.001
+BB2   near  r 0.68      s 0.7172115 | L - T0 mean  0.02 max  0.03 | above T1 mean 0.000 max -0.12 share 0.00 | L - T0 at steps -0.15 -0.15 -0.11 -0.03 0.01 0.01 0.02 0.03 | dl 0.000 0.000
+BB3   near  r 0.4819643 s 0.4626786 | L - T0 mean  0.03 max  0.06 | above T1 mean 0.000 max -0.09 share 0.00 | L - T0 at steps -0.32 -0.31 -0.27 -0.20 -0.11 -0.02 0.01 0.06 | dl 0.002 0.002
+BB3   touch r 0.49      s 0.4894643 | L - T0 mean  0.03 max  0.06 | above T1 mean 0.000 max -0.09 share 0.00 | L - T0 at steps -0.36 -0.32 -0.27 -0.21 -0.17 -0.05 0.03 0.06 | dl 0.002 0.002
+BB3   same  r 0.5717188 s 0.5717188 | L - T0 mean  0.01 max  0.04 | above T1 mean 0.000 max -0.11 share 0.00 | L - T0 at steps -0.25 -0.22 -0.19 -0.14 -0.11 -0.07 -0.04 0.04 | dl 0.001 0.001
+BB4   same  r 0.3391667 s 0.3391667 | L - T0 mean  0.04 max  0.10 | above T1 mean 0.000 max -0.05 share 0.00 | L - T0 at steps -0.01 0.03 0.07 0.10 0.10 0.06 0.01 0.07 | dl 0.002 0.002
+BB4   touch r 0.34      s 0.3397917 | L - T0 mean  0.05 max  0.12 | above T1 mean 0.000 max -0.03 share 0.00 | L - T0 at steps 0.01 0.05 0.10 0.12 0.12 0.10 0.09 0.07 | dl 0.002 0.002
+BB4   same  r 0.413125  s 0.413125  | L - T0 mean  0.04 max  0.06 | above T1 mean 0.000 max -0.09 share 0.00 | L - T0 at steps -0.08 -0.05 -0.01 0.02 0.02 0.00 -0.01 0.06 | dl 0.001 0.001
+BB4   near  r 0.4418269 s 0.4328846 | L - T0 mean  0.04 max  0.06 | above T1 mean 0.000 max -0.09 share 0.00 | L - T0 at steps -0.09 -0.07 -0.03 0.01 0.01 0.05 0.05 0.06 | dl 0.001 0.001
+BB1   same  r 0.6366667 s 0.6366667 | L - T0 mean  0.02 max  0.13 | above T1 mean 0.000 max -0.02 share 0.00 | L - T0 at steps -0.06 -0.04 0.10 0.13 0.09 0.03 0.03 0.03 | dl 0.001 0.001
+BB1   same  r 0.7465217 s 0.7465217 | L - T0 mean  0.01 max  0.06 | above T1 mean 0.000 max -0.09 share 0.00 | L - T0 at steps -0.19 -0.16 0.01 0.06 -0.04 0.01 0.02 0.02 | dl 0.001 0.001
+BB2   same  r 0.599     s 0.599     | L - T0 mean  0.02 max  0.04 | above T1 mean 0.000 max -0.11 share 0.00 | L - T0 at steps -0.27 -0.24 -0.09 0.01 0.00 0.01 0.03 0.04 | dl 0.001 0.001
+BB2   touch r 0.725     s 0.7241346 | L - T0 mean  0.01 max  0.10 | above T1 mean 0.000 max -0.05 share 0.00 | L - T0 at steps -0.08 -0.07 0.08 0.10 -0.01 0.00 0.02 0.02 | dl 0.000 0.000
+BB3   touch r 0.46      s 0.4594643 | L - T0 mean  0.02 max  0.06 | above T1 mean 0.000 max -0.09 share 0.00 | L - T0 at steps -0.50 -0.46 -0.41 -0.33 -0.28 -0.11 -0.02 0.06 | dl 0.002 0.002
+BB3   same  r 0.53875   s 0.53875   | L - T0 mean  0.01 max  0.04 | above T1 mean 0.000 max -0.11 share 0.00 | L - T0 at steps -0.26 -0.22 -0.18 -0.13 -0.10 -0.10 -0.06 0.04 | dl 0.001 0.001
+BB3   near  r 0.5717188 s 0.5471094 | L - T0 mean  0.02 max  0.04 | above T1 mean 0.000 max -0.11 share 0.00 | L - T0 at steps -0.28 -0.28 -0.24 -0.17 -0.12 -0.04 0.01 0.04 | dl 0.001 0.001
+BB4   near  r 0.3391667 s 0.3275    | L - T0 mean  0.04 max  0.07 | above T1 mean 0.000 max -0.08 share 0.00 | L - T0 at steps -0.38 -0.36 -0.29 -0.19 -0.06 0.03 0.04 0.07 | dl 0.002 0.002
+BB4   same  r 0.3901563 s 0.3901563 | L - T0 mean  0.05 max  0.07 | above T1 mean 0.000 max -0.08 share 0.00 | L - T0 at steps -0.05 -0.01 0.03 0.06 0.06 0.06 0.06 0.07 | dl 0.001 0.001
+BB4   near  r 0.413125  s 0.4069643 | L - T0 mean  0.04 max  0.06 | above T1 mean 0.000 max -0.09 share 0.00 | L - T0 at steps -0.22 -0.18 -0.13 -0.06 -0.04 -0.00 0.03 0.06 | dl 0.001 0.001
+BB4   touch r 0.43      s 0.4297321 | L - T0 mean  0.04 max  0.08 | above T1 mean 0.000 max -0.07 share 0.00 | L - T0 at steps -0.02 0.01 0.05 0.07 0.07 0.08 0.08 0.06 | dl 0.001 0.001
+BB1   near  r 0.6366667 s 0.635     | L - T0 mean  0.02 max  0.14 | above T1 mean 0.000 max -0.01 share 0.00 | L - T0 at steps -0.04 -0.03 0.11 0.14 0.10 0.03 0.04 0.03 | dl 0.001 0.001
+BB1   near  r 0.7465217 s 0.7445652 | L - T0 mean  0.01 max  0.06 | above T1 mean 0.000 max -0.09 share 0.00 | L - T0 at steps -0.19 -0.16 0.01 0.06 -0.04 0.01 0.02 0.02 | dl 0.001 0.001
+BB2   near  r 0.599     s 0.6065    | L - T0 mean  0.02 max  0.04 | above T1 mean 0.000 max -0.11 share 0.00 | L - T0 at steps -0.20 -0.18 -0.07 -0.03 -0.03 -0.01 0.02 0.04 | dl 0.001 0.001
+BB2   touch r 0.77      s 0.7690625 | L - T0 mean  0.01 max  0.12 | above T1 mean 0.000 max -0.03 share 0.00 | L - T0 at steps -0.07 -0.06 0.10 0.12 -0.02 0.01 0.02 0.02 | dl 0.000 0.000
+BB3   same  r 0.495     s 0.495     | L - T0 mean  0.02 max  0.06 | above T1 mean 0.000 max -0.09 share 0.00 | L - T0 at steps -0.43 -0.39 -0.34 -0.26 -0.20 -0.07 0.03 0.06 | dl 0.002 0.002
+BB3   near  r 0.53875   s 0.51625   | L - T0 mean  0.02 max  0.05 | above T1 mean 0.000 max -0.10 share 0.00 | L - T0 at steps -0.28 -0.28 -0.26 -0.19 -0.13 -0.05 0.01 0.05 | dl 0.001 0.001
+BB3   touch r 0.545     s 0.544375  | L - T0 mean  0.02 max  0.04 | above T1 mean 0.000 max -0.11 share 0.00 | L - T0 at steps -0.23 -0.19 -0.15 -0.10 -0.08 -0.03 0.00 0.04 | dl 0.001 0.001
+BB4   same  r 0.3580882 s 0.3580882 | L - T0 mean  0.05 max  0.09 | above T1 mean 0.000 max -0.06 share 0.00 | L - T0 at steps -0.02 0.02 0.06 0.09 0.09 0.08 0.08 0.07 | dl 0.001 0.001
+BB4   near  r 0.3901563 s 0.3744531 | L - T0 mean  0.05 max  0.08 | above T1 mean 0.000 max -0.07 share 0.00 | L - T0 at steps -0.11 -0.09 -0.04 0.03 0.08 0.08 0.08 0.07 | dl 0.001 0.001
+BB4   touch r 0.4       s 0.3997656 | L - T0 mean  0.05 max  0.08 | above T1 mean 0.000 max -0.07 share 0.00 | L - T0 at steps -0.02 0.02 0.06 0.08 0.08 0.08 0.07 0.06 | dl 0.001 0.001
+BB1   touch r 0.635     s 0.6334483 | L - T0 mean  0.01 max  0.16 | above T1 mean 0.000 max  0.01 share 0.00 | L - T0 at steps -0.01 0.00 0.13 0.16 0.11 0.05 0.02 0.03 | dl 0.001 0.001
+BB1   same  r 0.8109091 s 0.8109091 | L - T0 mean  0.02 max  0.22 | above T1 mean 0.000 max  0.07 share 0.00 | L - T0 at steps -0.00 0.01 0.20 0.22 0.05 0.07 0.07 0.03 | dl 0.001 0.001
+BB2   same  r 0.68      s 0.68      | L - T0 mean  0.02 max  0.10 | above T1 mean 0.000 max -0.05 share 0.00 | L - T0 at steps -0.08 -0.07 0.08 0.10 0.04 0.01 0.02 0.03 | dl 0.000 0.000
+BB3   same  r 0.4819643 s 0.4819643 | L - T0 mean  0.02 max  0.06 | above T1 mean 0.000 max -0.09 share 0.00 | L - T0 at steps -0.45 -0.41 -0.36 -0.30 -0.25 -0.10 0.01 0.06 | dl 0.002 0.002
+BB3   near  r 0.495     s 0.495     | L - T0 mean  0.02 max  0.06 | above T1 mean 0.000 max -0.09 share 0.00 | L - T0 at steps -0.43 -0.39 -0.34 -0.26 -0.20 -0.07 0.03 0.06 | dl 0.002 0.002
+BB3   touch r 0.5       s 0.499375  | L - T0 mean  0.03 max  0.05 | above T1 mean 0.000 max -0.10 share 0.00 | L - T0 at steps -0.31 -0.28 -0.23 -0.17 -0.15 -0.05 0.01 0.05 | dl 0.002 0.002
+BB3   touch r 0.59      s 0.5892969 | L - T0 mean  0.02 max  0.04 | above T1 mean 0.000 max -0.11 share 0.00 | L - T0 at steps -0.18 -0.14 -0.11 -0.08 -0.06 -0.03 -0.00 0.04 | dl 0.001 0.001
+BB4   near  r 0.3580882 s 0.3589706 | L - T0 mean  0.05 max  0.09 | above T1 mean 0.000 max -0.06 share 0.00 | L - T0 at steps -0.02 0.01 0.06 0.08 0.09 0.07 0.07 0.07 | dl 0.001 0.001
+BB4   touch r 0.37      s 0.3697794 | L - T0 mean  0.05 max  0.09 | above T1 mean 0.000 max -0.06 share 0.00 | L - T0 at steps -0.01 0.03 0.07 0.09 0.09 0.08 0.08 0.07 | dl 0.001 0.001
+BB4   same  r 0.4418269 s 0.4418269 | L - T0 mean  0.04 max  0.06 | above T1 mean 0.000 max -0.09 share 0.00 | L - T0 at steps -0.05 -0.02 0.02 0.04 0.04 0.05 0.05 0.06 | dl 0.001 0.001
+set, pairs | expected loss T1 - T0 | L - T0: mean, worst mean, worst angle | above T1: mean, worst mean, worst angle
+BA3    1 | 0.10 |  0.11  0.11  1.85 | 0.047 0.047  1.75
+BB1    8 | 0.15 |  0.01  0.02  0.22 | 0.000 0.000  0.07
+BB2    6 | 0.15 |  0.02  0.02  0.12 | 0.000 0.000 -0.03
+BB3   13 | 0.15 |  0.02  0.03  0.06 | 0.000 0.000 -0.09
+BB4   14 | 0.15 |  0.05  0.05  0.12 | 0.000 0.000 -0.03

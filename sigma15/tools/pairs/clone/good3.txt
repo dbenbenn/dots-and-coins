@@ -1,0 +1,28 @@
+  have hn : 0 < F.n := by have := hF.n64; omega
+  have hTp : (0 : ℝ) < F.T := by exact_mod_cast hF.tile_pos
+  rw [Acc.loop_eq]
+  have z0 : ∀ i, (Acc.zero.start F sg run i0 t0 t1 k0).U0 i = sgz sg * ((t0 : ℤ) - (0 : ℕ)) * tat F.n i0 i := fun i => by cases run <;> simp [Acc.start, Acc.zero, Acc.first, Acc.run, sput]
+  have z1 : ∀ i, (Acc.zero.start F sg run i0 t0 t1 k0).U1 i = sgz sg * ((t1 : ℤ) - (0 : ℕ)) * tat F.n i0 i := fun i => by cases run <;> simp [Acc.start, Acc.zero, Acc.first, Acc.run, sput]
+  have z2 : ∀ i, (Acc.zero.start F sg run i0 t0 t1 k0).RS i = k0 * tat F.n i0 i := fun i => by cases run <;> simp [Acc.start, Acc.zero, Acc.first, Acc.run, put]
+  have z3 : ∀ i, (Acc.zero.start F sg run i0 t0 t1 k0).R i = (if run then sgz sg else 0) * ∑ j ∈ range i0, tat F.n j i := fun i => by
+    cases run <;> simp [Acc.start, Acc.zero, Acc.first, Acc.run, runs]
+  have z4 : (Acc.zero.start F sg run i0 t0 t1 k0).V0 = 0 ∧ (Acc.zero.start F sg run i0 t0 t1 k0).V1 = 0 ∧ (Acc.zero.start F sg run i0 t0 t1 k0).DL = 0 ∧ (Acc.zero.start F sg run i0 t0 t1 k0).C = 0 := by
+    cases run <;> exact ⟨rfl, rfl, rfl, rfl⟩
+  obtain ⟨y0, y1, y2, y3⟩ := z4
+  have v0 : ∀ (g : ℕ → ℕ) (i : ℤ), (0 + ∑ j ∈ range m, sput F sg (g (i0 + j + 1)) (h (i0 + j + 1)) (i0 + j)) i = ∑ j ∈ range m, sgz sg * ((g (i0 + j + 1) : ℤ) - h (i0 + j + 1)) * tat F.n (i0 + j) i := fun g i => by
+    simp [sput, Finset.sum_apply]
+  have v1 : ∀ i : ℤ, (0 + ∑ j ∈ range m, put F (κ (i0 + j + 1)) (i0 + j)) i = ∑ j ∈ range m, (κ (i0 + j + 1) : ℤ) * tat F.n (i0 + j) i := fun i => by
+    simp [put, Finset.sum_apply]
+  rw [y0, y1, y2, y3]
+  refine ⟨⟨fun i => ?_, fun i => ?_, fun i => ?_, fun i => ?_, fun i => ?_, fun i => ?_, fun i => ?_, fun i => ?_, fun i => ?_⟩, fun p hp => ?_⟩
+  · dsimp only; simp only [z0, tat_per]
+  · dsimp only; simp only [z1, tat_per]
+  · dsimp only; simp only [v0, tat_per]
+  · dsimp only; simp only [v0, tat_per]
+  · dsimp only; simp only [v1, tat_per]
+  · dsimp only; simp only [z2, tat_per]
+  · dsimp only; simp only [z3, tat_per]
+  · dsimp only; rw [v1]; exact sum_nonneg fun j _ => mul_nonneg (Int.natCast_nonneg _) (tat_nonneg _ _ _)
+  · dsimp only; rw [z2]; exact mul_nonneg (Int.natCast_nonneg _) (tat_nonneg _ _ _)
+  · simp only [digZ, z0, z1, z2, z3, v0, v1]
+    obtain ⟨hD, h1, δ, hδ, h0, hκ⟩ := hT p hp

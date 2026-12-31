@@ -1,0 +1,5 @@
+0 A0 2 (0.25, 256, 64, 12, 8, 8, 'A') r 0.0017 s 0.0009
+     64_12_1_1f16e55 K4 0v1:10:100:1   tab  38.54 | L-tab mean  1.771 max  3.94 | room -38.54 | L>T share 1.00 mean 40.319 max 77.15 | s: X 16.2 Y 38.3 bd 28.2 pr 0.387  dl 
+     64_12_1_1f16e55 K4 0v1:10:300:1   tab  38.54 | L-tab mean  2.601 max  6.34 | room -38.54 | L>T share 1.00 mean 41.148 max 77.15 | s: X 18.9 Y 43.3 bd 56.3 pr 0.462  dl 
+     64_12_1_1f16e55 K4 0v2:10:100:4   tab  38.54 | L-tab mean  2.875 max  4.23 | room -38.54 | L>T share 1.00 mean 41.428 max 77.16 | s: X 35.4 Y 122.5 bd 23.8 pr 0.225  dl 
+     64_12_1_1f16e55 K4 0v4:10:300:4   tab  38.54 | L-tab mean  2.760 max  3.99 | room -38.54 | L>T share 1.00 mean 41.314 max 77.18 | s: X 59.5 Y 105.2 bd 23.8 pr 0.219  dl 

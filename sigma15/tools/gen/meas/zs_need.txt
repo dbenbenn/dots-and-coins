@@ -1,0 +1,14 @@
+rows 2189 -> /tmp/sigma15-native/gen/zs_g3.npz
+set    rows | need - table: mean, mean of the largest over angles | worst rectangle: mean, largest
+AA3      12 | +0.168 +0.465 | +0.415 +1.271   blocks 12
+BA3      69 | +0.089 +0.192 | +0.117 +0.248   blocks 6
+BA3x    129 | +0.407 +0.533 | +2.444 +2.849   blocks 3
+BB1x    331 | +0.236 +1.300 | +0.717 +3.569   blocks 6
+BB1y    422 | +0.184 +1.064 | +0.692 +4.645   blocks 6
+BB3x    514 | +0.121 +0.403 | +0.430 +0.936   blocks 6
+BB3z     80 | +0.181 +1.792 | +0.280 +2.200   blocks 2
+BB4x    195 | +0.084 +0.191 | +0.177 +0.894   blocks 6
+BB4y     68 | +0.106 +0.217 | +0.160 +0.378   blocks 5
+BB4z     83 | +0.204 +1.559 | +0.374 +3.593   blocks 5
+CB2y    109 | +0.328 +0.656 | +0.712 +1.149   blocks 6
+DC2     177 | +0.144 +0.386 | +0.291 +0.856   blocks 6

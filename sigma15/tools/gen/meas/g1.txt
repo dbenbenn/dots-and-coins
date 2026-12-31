@@ -1,0 +1,42 @@
+AA2   touch r 0.19      s 0.18875   | L - T0 mean  0.39 max  3.33 | above T1 mean 0.213 max  3.13 share 0.51 | L - T0 at steps 2.32 2.32 2.32 2.32 3.33 2.80 2.11 1.56 | dl 0.016 0.007
+AA3   same  r 0.0225    s 0.0225    | L - T0 mean  0.21 max  1.14 | above T1 mean 0.094 max  0.94 share 0.28 | L - T0 at steps 0.87 0.87 0.88 1.14 0.97 0.98 0.98 0.82 | dl 0.008 0.008
+AA3   near  r 0.0375    s 0.03828125 | L - T0 mean  0.21 max  1.36 | above T1 mean 0.094 max  1.16 share 0.24 | L - T0 at steps 1.07 1.07 1.08 1.36 1.21 1.21 1.19 0.86 | dl 0.008 0.008
+AA3   touch r 0.045     s 0.04484375 | L - T0 mean  0.24 max  1.56 | above T1 mean 0.112 max  1.36 share 0.25 | L - T0 at steps 1.26 1.26 1.27 1.56 1.42 1.42 1.40 1.05 | dl 0.013 0.007
+AA3   same  r 0.08416667 s 0.08416667 | L - T0 mean  0.35 max  3.24 | above T1 mean 0.216 max  3.04 share 0.30 | L - T0 at steps 2.90 2.90 2.90 3.24 3.10 3.01 2.71 1.77 | dl 0.016 0.016
+AA3   near  r 0.1182143 s 0.1010714 | L - T0 mean  0.19 max  0.53 | above T1 mean 0.035 max  0.33 share 0.24 | L - T0 at steps 0.11 0.11 0.12 0.31 0.29 0.18 0.20 0.53 | dl 0.018 0.022
+AA3   touch r 0.13      s 0.1294643 | L - T0 mean  0.37 max  3.66 | above T1 mean 0.222 max  3.46 share 0.27 | L - T0 at steps 3.27 3.27 3.27 3.66 3.53 3.34 2.92 1.87 | dl 0.019 0.016
+AA3   same  r 0.20875   s 0.20875   | L - T0 mean  0.51 max  5.30 | above T1 mean 0.340 max  5.10 share 0.46 | L - T0 at steps 4.85 4.85 4.84 5.30 5.17 4.75 4.12 2.44 | dl 0.022 0.022
+AA3   touch r 0.22      s 0.2190625 | L - T0 mean  0.51 max  5.05 | above T1 mean 0.333 max  4.85 share 0.60 | L - T0 at steps 4.59 4.59 4.59 5.05 4.92 4.51 3.93 2.33 | dl 0.021 0.021
+AA3   same  r 0.3       s 0.3       | L - T0 mean  0.35 max  4.37 | above T1 mean 0.235 max  4.17 share 0.39 | L - T0 at steps 3.86 3.86 3.86 4.37 4.20 3.69 3.11 1.56 | dl 0.018 0.018
+AA3   same  r 0.014375  s 0.014375  | L - T0 mean  0.19 max  0.95 | above T1 mean 0.087 max  0.75 share 0.31 | L - T0 at steps 0.68 0.69 0.70 0.95 0.77 0.78 0.79 0.72 | dl 0.008 0.008
+AA3   near  r 0.0225    s 0.024375  | L - T0 mean  0.17 max  0.61 | above T1 mean 0.057 max  0.41 share 0.28 | L - T0 at steps 0.33 0.33 0.34 0.61 0.44 0.52 0.57 0.54 | dl 0.008 0.007
+AA3   touch r 0.03      s 0.02989583 | L - T0 mean  0.21 max  1.13 | above T1 mean 0.090 max  0.93 share 0.26 | L - T0 at steps 0.85 0.85 0.86 1.13 0.98 1.02 1.02 0.87 | dl 0.011 0.006
+AA3   same  r 0.0721875 s 0.0721875 | L - T0 mean  0.30 max  2.66 | above T1 mean 0.164 max  2.46 share 0.23 | L - T0 at steps 2.33 2.34 2.34 2.66 2.52 2.46 2.21 1.40 | dl 0.013 0.013
+AA3   near  r 0.08416667 s 0.08291667 | L - T0 mean  0.35 max  2.94 | above T1 mean 0.208 max  2.74 share 0.29 | L - T0 at steps 2.60 2.60 2.61 2.94 2.82 2.78 2.56 1.72 | dl 0.016 0.016
+AA3   touch r 0.1       s 0.09958333 | L - T0 mean  0.35 max  2.99 | above T1 mean 0.201 max  2.79 share 0.25 | L - T0 at steps 2.62 2.63 2.63 2.99 2.87 2.78 2.51 1.79 | dl 0.023 0.012
+AA3   same  r 0.1735    s 0.1735    | L - T0 mean  0.34 max  3.74 | above T1 mean 0.205 max  3.54 share 0.26 | L - T0 at steps 3.31 3.30 3.30 3.74 3.62 3.31 2.79 1.56 | dl 0.016 0.016
+AA3   near  r 0.20875   s 0.205     | L - T0 mean  0.47 max  4.09 | above T1 mean 0.301 max  3.89 share 0.44 | L - T0 at steps 3.65 3.64 3.63 4.09 4.05 3.87 3.53 2.37 | dl 0.022 0.023
+AA3   same  r 0.25      s 0.25      | L - T0 mean  0.56 max  6.16 | above T1 mean 0.405 max  5.96 share 0.62 | L - T0 at steps 5.69 5.68 5.68 6.16 6.01 5.49 4.75 2.71 | dl 0.027 0.027
+AA3   near  r 0.3       s 0.285     | L - T0 mean  0.21 max  0.76 | above T1 mean 0.090 max  0.56 share 0.40 | L - T0 at steps 0.56 0.55 0.55 0.76 0.73 0.60 0.65 0.74 | dl 0.018 0.020
+AA3   near  r 0.014375  s 0.0141875 | L - T0 mean  0.19 max  0.95 | above T1 mean 0.087 max  0.75 share 0.32 | L - T0 at steps 0.68 0.68 0.69 0.95 0.77 0.78 0.79 0.72 | dl 0.008 0.008
+AA3   touch r 0.02      s 0.0199375 | L - T0 mean  0.18 max  0.91 | above T1 mean 0.073 max  0.71 share 0.28 | L - T0 at steps 0.63 0.64 0.65 0.91 0.74 0.76 0.78 0.71 | dl 0.009 0.006
+AA3   same  r 0.05976562 s 0.05976562 | L - T0 mean  0.24 max  1.98 | above T1 mean 0.113 max  1.78 share 0.23 | L - T0 at steps 1.66 1.66 1.67 1.98 1.83 1.79 1.63 0.97 | dl 0.009 0.009
+AA3   near  r 0.0721875 s 0.0796875 | L - T0 mean  0.17 max  0.45 | above T1 mean 0.038 max  0.25 share 0.22 | L - T0 at steps 0.07 0.08 0.09 0.34 0.23 0.33 0.40 0.45 | dl 0.013 0.011
+AA3   touch r 0.08      s 0.0796875 | L - T0 mean  0.32 max  2.61 | above T1 mean 0.173 max  2.41 share 0.25 | L - T0 at steps 2.27 2.27 2.28 2.61 2.48 2.42 2.21 1.53 | dl 0.018 0.011
+AA3   same  r 0.130625  s 0.130625  | L - T0 mean  0.41 max  4.13 | above T1 mean 0.262 max  3.93 share 0.28 | L - T0 at steps 3.73 3.73 3.73 4.13 3.99 3.78 3.30 2.08 | dl 0.019 0.019
+AA3   near  r 0.1735    s 0.187     | L - T0 mean  0.18 max  0.50 | above T1 mean 0.045 max  0.30 share 0.26 | L - T0 at steps 0.28 0.28 0.28 0.45 0.41 0.34 0.39 0.50 | dl 0.016 0.015
+AA3   same  r 0.2340625 s 0.2340625 | L - T0 mean  0.46 max  4.61 | above T1 mean 0.278 max  4.41 share 0.68 | L - T0 at steps 4.15 4.14 4.14 4.61 4.47 4.03 3.45 1.90 | dl 0.019 0.019
+AA3   near  r 0.25      s 0.255     | L - T0 mean  0.42 max  3.77 | above T1 mean 0.268 max  3.57 share 0.59 | L - T0 at steps 3.31 3.30 3.29 3.77 3.73 3.45 2.87 1.62 | dl 0.027 0.025
+AA3   touch r 0.28      s 0.27875   | L - T0 mean  0.43 max  5.00 | above T1 mean 0.302 max  4.80 share 0.44 | L - T0 at steps 4.51 4.51 4.51 5.00 4.85 4.36 3.77 2.05 | dl 0.020 0.021
+AA3   touch r 0.012     s 0.01195192 | L - T0 mean  0.20 max  1.00 | above T1 mean 0.095 max  0.80 share 0.34 | L - T0 at steps 0.73 0.73 0.74 1.00 0.82 0.82 0.83 0.78 | dl 0.010 0.008
+AA3   same  r 0.0375    s 0.0375    | L - T0 mean  0.23 max  1.59 | above T1 mean 0.110 max  1.39 share 0.23 | L - T0 at steps 1.30 1.30 1.31 1.59 1.43 1.42 1.38 0.98 | dl 0.008 0.008
+AA3   near  r 0.05976562 s 0.05671875 | L - T0 mean  0.20 max  1.02 | above T1 mean 0.072 max  0.82 share 0.21 | L - T0 at steps 0.70 0.71 0.71 1.02 0.91 1.01 1.00 0.71 | dl 0.009 0.010
+AA3   touch r 0.06      s 0.05976562 | L - T0 mean  0.29 max  2.14 | above T1 mean 0.156 max  1.94 share 0.27 | L - T0 at steps 1.82 1.82 1.83 2.14 2.00 1.98 1.89 1.38 | dl 0.016 0.009
+AA3   same  r 0.1182143 s 0.1182143 | L - T0 mean  0.39 max  3.88 | above T1 mean 0.241 max  3.68 share 0.27 | L - T0 at steps 3.50 3.50 3.50 3.88 3.73 3.54 3.08 1.92 | dl 0.018 0.018
+AA3   near  r 0.130625  s 0.145     | L - T0 mean  0.19 max  0.50 | above T1 mean 0.045 max  0.30 share 0.28 | L - T0 at steps 0.23 0.24 0.24 0.42 0.38 0.27 0.31 0.50 | dl 0.019 0.017
+AA3   touch r 0.16      s 0.159375  | L - T0 mean  0.35 max  3.54 | above T1 mean 0.205 max  3.34 share 0.27 | L - T0 at steps 3.12 3.12 3.12 3.54 3.43 3.17 2.74 1.64 | dl 0.019 0.014
+AA3   near  r 0.2340625 s 0.2265625 | L - T0 mean  0.34 max  1.80 | above T1 mean 0.167 max  1.60 share 0.57 | L - T0 at steps 1.44 1.44 1.43 1.80 1.79 1.71 1.61 1.22 | dl 0.019 0.020
+AA3   touch r 0.25      s 0.2490625 | L - T0 mean  0.42 max  4.39 | above T1 mean 0.276 max  4.19 share 0.57 | L - T0 at steps 3.92 3.92 3.91 4.39 4.26 3.83 3.37 1.99 | dl 0.027 0.017
+set, pairs | expected loss T1 - T0 | L - T0: mean, worst mean, worst angle | above T1: mean, worst mean, worst angle
+AA2    1 | 0.20 |  0.39  0.39  3.33 | 0.213 0.213  3.13
+AA3   38 | 0.20 |  0.31  0.56  6.16 | 0.171 0.405  5.96

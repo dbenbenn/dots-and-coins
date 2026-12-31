@@ -1,0 +1,40 @@
+0 CA 2 (1, 1024, 32, 2, 4, 8, 'A', 6, 8, 0.5) r 29.7031 s 0.0232
+     32_2_1_2f16e55 K2 0v8:10:1000:8  tab   0.80 | L-tab mean  0.814 max  0.94 | room 0.94 | L>T share 0.37 mean 0.034 max 0.18 | s: X 13.8 Y 25.9 bd 6.7 pr 0.110  dl 
+     32_2_1_2f16e55 K4 0v8:10:1000:4  tab   0.80 | L-tab mean  0.436 max  0.54 | room 0.94 | L>T share 0.00 mean 0.000 max -0.20 | s: X 31.9 Y 22.3 bd 9.3 pr 0.082  dl 
+     32_2_1_2f16e55 K4 1v8:10:1000:4  tab   0.80 | L-tab mean -0.278 max -0.14 | room 0.94 | L>T share 0.00 mean 0.000 max -0.96 | s: X 28.1 Y 25.6 bd 9.1 pr 0.081  dl 
+     32_2_1_2f16e55 K4 2v8:10:1000:4  tab   0.80 | L-tab mean  0.070 max  0.18 | room 0.94 | L>T share 0.00 mean 0.000 max -0.55 | s: X 27.0 Y 21.4 bd 8.8 pr 0.089  dl 
+1 CA 2 (1, 1024, 32, 2, 4, 8, 'A', 6, 8, 0.5) r 53.3594 s 0.0183
+     32_2_1_2f16e55 K2 0v8:10:1000:8  tab   1.61 | L-tab mean  1.068 max  1.19 | room 0.71 | L>T share 0.83 mean 0.389 max 0.75 | s: X 24.7 Y 28.1 bd 7.0 pr 0.075  dl 
+     32_2_1_2f16e55 K4 0v8:10:1000:4  tab   1.61 | L-tab mean  0.578 max  0.68 | room 0.71 | L>T share 0.48 mean 0.063 max 0.24 | s: X 51.1 Y 21.5 bd 9.8 pr 0.085  dl 
+     32_2_1_2f16e55 K4 1v8:10:1000:4  tab   1.61 | L-tab mean -0.278 max -0.13 | room 0.71 | L>T share 0.00 mean 0.000 max -0.59 | s: X 47.9 Y 24.9 bd 12.7 pr 0.108  dl 
+     32_2_1_2f16e55 K4 2v8:10:1000:4  tab   1.61 | L-tab mean  0.132 max  0.20 | room 0.71 | L>T share 0.00 mean 0.000 max -0.29 | s: X 54.1 Y 28.8 bd 8.9 pr 0.090  dl 
+3 CA 2 (1, 1024, 32, 2, 4, 8, 'A', 6, 8, 0.5) r 53.0156 s 0.2029
+     32_2_1_2f16e55 K2 0v8:10:1000:8  tab   0.69 | L-tab mean  1.148 max  1.29 | room 0.22 | L>T share 1.00 mean 0.940 max 1.18 | s: X 26.3 Y 9.0 bd 7.8 pr 0.108  dl 
+     32_2_1_2f16e55 K4 0v8:10:1000:4  tab   0.69 | L-tab mean  0.777 max  0.91 | room 0.22 | L>T share 1.00 mean 0.568 max 0.85 | s: X 56.3 Y 6.9 bd 7.7 pr 0.078  dl 
+     32_2_1_2f16e55 K4 1v8:10:1000:4  tab   0.69 | L-tab mean  0.090 max  0.19 | room 0.22 | L>T share 0.31 mean 0.020 max 0.13 | s: X 52.1 Y 6.9 bd 9.7 pr 0.113  dl 
+     32_2_1_2f16e55 K4 2v8:10:1000:4  tab   0.69 | L-tab mean  0.430 max  0.50 | room 0.22 | L>T share 0.94 mean 0.222 max 0.40 | s: X 51.2 Y 7.1 bd 7.9 pr 0.083  dl 
+4 CA 2 (1, 1024, 32, 2, 4, 8, 'A', 6, 8, 0.5) r 18.9844 s 0.0044
+     32_2_1_2f16e55 K2 0v8:10:1000:8  tab   2.95 | L-tab mean  0.498 max  0.62 | room 0.18 | L>T share 1.00 mean 0.368 max 0.55 | s: X 14.3 Y 59.0 bd 7.7 pr 0.110  dl 
+     32_2_1_2f16e55 K4 0v8:10:1000:4  tab   2.95 | L-tab mean  0.326 max  0.44 | room 0.18 | L>T share 0.88 mean 0.200 max 0.39 | s: X 26.7 Y 46.0 bd 7.8 pr 0.084  dl 
+     32_2_1_2f16e55 K4 1v8:10:1000:4  tab   2.95 | L-tab mean -0.740 max -0.55 | room 0.18 | L>T share 0.00 mean 0.000 max -0.66 | s: X 27.8 Y 46.5 bd 8.6 pr 0.096  dl 
+     32_2_1_2f16e55 K4 2v8:10:1000:4  tab   2.95 | L-tab mean -0.019 max  0.15 | room 0.18 | L>T share 0.13 mean 0.006 max 0.11 | s: X 24.6 Y 39.0 bd 8.8 pr 0.100  dl 
+6 CA 2 (1, 1024, 32, 2, 4, 8, 'A', 6, 8, 0.5) r 46.7188 s 0.0838
+     32_2_1_2f16e55 K2 0v8:10:1000:8  tab   0.59 | L-tab mean  1.025 max  1.16 | room 0.29 | L>T share 1.00 mean 0.755 max 0.89 | s: X 24.9 Y 22.1 bd 7.9 pr 0.082  dl 
+     32_2_1_2f16e55 K4 0v8:10:1000:4  tab   0.59 | L-tab mean  0.608 max  0.73 | room 0.29 | L>T share 1.00 mean 0.337 max 0.50 | s: X 45.9 Y 16.3 bd 11.3 pr 0.106  dl 
+     32_2_1_2f16e55 K4 1v8:10:1000:4  tab   0.59 | L-tab mean -0.034 max  0.04 | room 0.29 | L>T share 0.00 mean 0.000 max -0.10 | s: X 46.8 Y 15.7 bd 8.6 pr 0.075  dl 
+     32_2_1_2f16e55 K4 2v8:10:1000:4  tab   0.59 | L-tab mean  0.262 max  0.33 | room 0.29 | L>T share 0.49 mean 0.038 max 0.15 | s: X 46.0 Y 18.4 bd 10.3 pr 0.076  dl 
+8 CA 2 (1, 1024, 32, 2, 4, 8, 'A', 6, 8, 0.5) r 31.5000 s 0.0561
+     32_2_1_2f16e55 K2 0v8:10:1000:8  tab   0.64 | L-tab mean  0.848 max  1.01 | room 0.31 | L>T share 1.00 mean 0.553 max 0.94 | s: X 19.3 Y 26.5 bd 6.1 pr 0.073  dl 
+     32_2_1_2f16e55 K4 0v8:10:1000:4  tab   0.64 | L-tab mean  0.446 max  0.59 | room 0.31 | L>T share 0.83 mean 0.163 max 0.52 | s: X 31.0 Y 15.3 bd 7.8 pr 0.071  dl 
+     32_2_1_2f16e55 K4 1v8:10:1000:4  tab   0.64 | L-tab mean -0.104 max -0.01 | room 0.31 | L>T share 0.00 mean 0.000 max -0.15 | s: X 26.5 Y 13.9 bd 8.2 pr 0.074  dl 
+     32_2_1_2f16e55 K4 2v8:10:1000:4  tab   0.64 | L-tab mean  0.072 max  0.15 | room 0.31 | L>T share 0.10 mean 0.003 max 0.05 | s: X 28.2 Y 13.9 bd 8.1 pr 0.072  dl 
+9 CA 2 (1, 1024, 32, 2, 4, 8, 'A', 6, 8, 0.5) r 5.2111 s 0.2800
+     32_2_1_2f16e55 K2 0v8:10:1000:8  tab  -0.65 | L-tab mean  0.340 max  0.45 | room 0.01 | L>T share 1.00 mean 0.335 max 0.44 | s: X 9.1 Y 7.0 bd 5.8 pr 0.082  dl 
+     32_2_1_2f16e55 K4 0v8:10:1000:4  tab  -0.65 | L-tab mean  0.257 max  0.40 | room 0.01 | L>T share 1.00 mean 0.252 max 0.39 | s: X 11.2 Y 5.1 bd 8.3 pr 0.076  dl 
+     32_2_1_2f16e55 K4 1v8:10:1000:4  tab  -0.65 | L-tab mean -0.043 max  0.05 | room 0.01 | L>T share 0.20 mean 0.004 max 0.05 | s: X 13.3 Y 5.0 bd 8.4 pr 0.073  dl 
+     32_2_1_2f16e55 K4 2v8:10:1000:4  tab  -0.65 | L-tab mean  0.179 max  0.29 | room 0.01 | L>T share 1.00 mean 0.174 max 0.28 | s: X 10.3 Y 4.5 bd 7.7 pr 0.074  dl 
+11 CA 2 (1, 1024, 32, 2, 4, 8, 'A', 6, 8, 0.5) r 31.1094 s 0.0043
+     32_2_1_2f16e55 K2 0v8:10:1000:8  tab   2.94 | L-tab mean  0.695 max  0.84 | room 0.34 | L>T share 0.93 mean 0.369 max 0.76 | s: X 17.9 Y 43.1 bd 5.4 pr 0.078  dl 
+     32_2_1_2f16e55 K4 0v8:10:1000:4  tab   2.94 | L-tab mean  0.483 max  0.60 | room 0.34 | L>T share 0.68 mean 0.202 max 0.52 | s: X 32.4 Y 42.7 bd 7.8 pr 0.068  dl 
+     32_2_1_2f16e55 K4 1v8:10:1000:4  tab   2.94 | L-tab mean -0.774 max -0.54 | room 0.34 | L>T share 0.00 mean 0.000 max -0.79 | s: X 29.9 Y 40.2 bd 8.2 pr 0.070  dl 
+     32_2_1_2f16e55 K4 2v8:10:1000:4  tab   2.94 | L-tab mean  0.111 max  0.27 | room 0.34 | L>T share 0.08 mean 0.004 max 0.09 | s: X 33.9 Y 45.1 bd 8.2 pr 0.086  dl 

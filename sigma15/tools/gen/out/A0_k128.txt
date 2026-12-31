@@ -1,0 +1,5 @@
+missing []
+missing []
+missing []
+1 A0 2 (0.25, 256, 128, 12, 8, 8, 'A') r 0.0010 s 0.0010
+     128_12_1_1f64n3e-7 K4 0v1:16:100:1   tab  38.56 | L-tab mean  0.480 max  1.20 | room -38.56 | L>T share 1.00 mean 39.043 max 77.32 | s: X 57.9 Y 67.3 bd 68.9 pr 0.575  dl 

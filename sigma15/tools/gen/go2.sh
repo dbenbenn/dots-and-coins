@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# go2.sh LIB SAMPLE TAG IDX CONF...
+cd ~/claude/disk42-search/fifteen; L=$1; N=$2; T=$3; I=$4; shift 4; .pyenv/bin/python3 /tmp/sigma15-native/gen/k2.py $N $T $I "$@"; /tmp/sigma15-native/gen/run2.sh $L $T; SM=$N .pyenv/bin/python3 /tmp/sigma15-native/gen/ev.py $T | tee /tmp/sigma15-native/gen/$T.txt

@@ -1,0 +1,67 @@
+DD2  min s  r 53.25     s 9.54615   | L - T0 mean  -0.11 max -0.00 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.00 share 0.00 | 5 s
+DD2  cert   r 31.7578   s 15.8828   | L - T0 mean  -0.13 max  0.16 | above T0 0.00 | above KEEP-T (0.00): mean 0.001 max  0.16 share 0.01 | 6 s
+DD2  rand   r 50.5625   s 18.7422   | L - T0 mean  -0.26 max -0.02 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.02 share 0.00 | 6 s
+DD3  max r  r 42.2891   s 15.9609   | L - T0 mean  -0.13 max -0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.01 share 0.00 | 12 s
+DD3  rand   r 20.0078   s 19.6094   | L - T0 mean  -0.09 max  0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max  0.01 share 0.00 | 8 s
+DD4  min s  r 11.4526   s 9.58462   | L - T0 mean  -0.07 max -0.03 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.03 share 0.00 | 5 s
+DD4  cert   r 11.9974   s 10.1579   | L - T0 mean  -0.36 max -0.06 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.06 share 0.00 | 11 s
+DD4  rand   r 12.2895   s 11.0421   | L - T0 mean  -0.32 max -0.06 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.06 share 0.00 | 9 s
+DD5  max r  r 16.1468   s 14.0238   | L - T0 mean  -0.30 max -0.05 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.05 share 0.00 | 16 s
+DD5  rand   r 13.0553   s 10.9868   | L - T0 mean  -0.21 max -0.02 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.02 share 0.00 | 12 s
+DE2  min s  r 33.8047   s 20.0078   | L - T0 mean  -0.11 max -0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.01 share 0.00 | 11 s
+DE2  cert   r 41.9531   s 39        | L - T0 mean  -0.19 max -0.02 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.02 share 0.00 | 16 s
+DE2  rand   r 43.8203   s 37.6172   | L - T0 mean  -0.22 max -0.06 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.06 share 0.00 | 13 s
+DE3  max r  r 55.8849   s 53.7619   | L - T0 mean  -0.11 max -0.04 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.04 share 0.00 | 12 s
+DE3  rand   r 34.9683   s 32.9921   | L - T0 mean  -0.11 max -0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.01 share 0.00 | 8 s
+DD2  min r  r 9.67692   s 9.60769   | L - T0 mean  -0.02 max  0.05 | above T0 0.00 | above KEEP-T (0.00): mean 0.002 max  0.05 share 0.14 | 1 s
+DD2  cert   r 19.1406   s 11.9263   | L - T0 mean  -0.19 max  0.00 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max  0.00 share 0.00 | 5 s
+DD2  rand   r 52.3594   s 12.6211   | L - T0 mean  -0.26 max -0.05 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.05 share 0.00 | 7 s
+DD3  r=s    r 15.6484   s 15.2734   | L - T0 mean  -0.15 max -0.02 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.02 share 0.00 | 6 s
+DD3  rand   r 17.5078   s 16.2812   | L - T0 mean  -0.10 max -0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.01 share 0.00 | 8 s
+DD4  min r  r 9.51538   s 9.56923   | L - T0 mean  -0.06 max -0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.01 share 0.00 | 7 s
+DD4  cert   r 11.1132   s 10.1579   | L - T0 mean  -0.42 max  0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max  0.01 share 0.00 | 9 s
+DD4  rand   r 27.4688   s 15.7891   | L - T0 mean  -0.15 max -0.04 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.04 share 0.00 | 13 s
+DD5  r=s    r 15.7619   s 15.6627   | L - T0 mean  -0.13 max -0.04 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.04 share 0.00 | 13 s
+DD5  rand   r 14.0794   s 12.5816   | L - T0 mean  -0.18 max -0.06 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.06 share 0.00 | 13 s
+DE2  min r  r 20.3438   s 20.4531   | L - T0 mean  -0.13 max  0.00 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max  0.00 share 0.00 | 9 s
+DE2  cert   r 53.75     s 53.75     | L - T0 mean  -0.17 max -0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.01 share 0.00 | 24 s
+DE2  rand   r 41.7109   s 28.7656   | L - T0 mean  -0.10 max -0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.01 share 0.00 | 12 s
+DE3  r=s    r 29.7937   s 29.8413   | L - T0 mean  -0.10 max -0.03 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.03 share 0.00 | 7 s
+DE3  rand   r 27.6587   s 26.3929   | L - T0 mean  -0.10 max -0.03 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.03 share 0.00 | 6 s
+DD2  max r  r 55.9453   s 15.2734   | L - T0 mean  -0.25 max -0.07 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.07 share 0.00 | 7 s
+DD2  rand   r 26.8203   s 9.63077   | L - T0 mean  -0.04 max  0.04 | above T0 0.00 | above KEEP-T (0.00): mean 0.001 max  0.04 share 0.08 | 3 s
+DD3  min s  r 11.6421   s 9.84615   | L - T0 mean  -0.06 max -0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.01 share 0.00 | 4 s
+DD3  cert   r 17.4062   s 15.5938   | L - T0 mean  -0.22 max  0.00 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max  0.00 share 0.00 | 7 s
+DD3  rand   r 16.125    s 15.7422   | L - T0 mean  -0.10 max  0.00 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max  0.00 share 0.00 | 7 s
+DD4  max r  r 37.0859   s 15.8672   | L - T0 mean  -0.14 max  0.29 | above T0 0.00 | above KEEP-T (0.00): mean 0.005 max  0.29 share 0.08 | 18 s
+DD4  rand   r 10.2684   s 9.76154   | L - T0 mean  -0.12 max -0.03 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.03 share 0.00 | 8 s
+DD5  min s  r 10.2803   s 10.1026   | L - T0 mean  -0.22 max -0.05 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.05 share 0.00 | 11 s
+DD5  cert   r 11.9974   s 11.9974   | L - T0 mean  -0.27 max -0.03 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.03 share 0.00 | 13 s
+DD5  rand   r 12.5697   s 10.6553   | L - T0 mean  -0.12 max -0.04 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.04 share 0.00 | 12 s
+DE2  max r  r 55.7734   s 55.0938   | L - T0 mean  -0.12 max -0.02 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.02 share 0.00 | 23 s
+DE2  rand   r 34.0469   s 25        | L - T0 mean  -0.18 max -0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.01 share 0.00 | 14 s
+DE3  min s  r 23.0476   s 20.1865   | L - T0 mean  -0.13 max -0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.01 share 0.00 | 6 s
+DE3  cert   r 53.75     s 51.9722   | L - T0 mean  -0.14 max -0.03 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.03 share 0.00 | 11 s
+DE3  rand   r 24.1389   s 24.0119   | L - T0 mean  -0.14 max -0.02 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.02 share 0.00 | 6 s
+DD2  r=s    r 18.3594   s 18.4531   | L - T0 mean  -0.07 max  0.07 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max  0.07 share 0.02 | 4 s
+DD2  rand   r 26.0625   s 13.1026   | L - T0 mean  -0.19 max  0.07 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max  0.07 share 0.01 | 6 s
+DD3  min r  r 10.1816   s 9.964     | L - T0 mean  -0.16 max  0.03 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max  0.03 share 0.00 | 5 s
+DD3  cert   r 26        s 12.1553   | L - T0 mean  -0.07 max  0.48 | above T0 0.03 | above KEEP-T (0.00): mean 0.030 max  0.48 share 0.26 | 11 s
+DD3  rand   r 13.8132   s 11.9184   | L - T0 mean  -0.14 max -0.03 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.03 share 0.00 | 7 s
+DD4  r=s    r 17.75     s 17.8984   | L - T0 mean  -0.17 max -0.03 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.03 share 0.00 | 11 s
+DD4  rand   r 11.2158   s 10.0789   | L - T0 mean  -0.34 max -0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.01 share 0.00 | 11 s
+DD5  min r  r 10.2013   s 10.2447   | L - T0 mean  -0.21 max -0.04 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.04 share 0.00 | 11 s
+DD5  cert   r 10.1618   s 10.1618   | L - T0 mean  -0.24 max -0.02 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.02 share 0.00 | 11 s
+DD5  rand   r 13.98     s 13.8092   | L - T0 mean  -0.19 max -0.04 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.04 share 0.00 | 19 s
+DE2  r=s    r 38.9844   s 38.2344   | L - T0 mean  -0.13 max -0.00 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.00 share 0.00 | 15 s
+DE2  rand   r 47.1641   s 20.75     | L - T0 mean  -0.19 max -0.00 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.00 share 0.00 | 14 s
+DE3  min r  r 20.2302   s 20.0595   | L - T0 mean  -0.11 max -0.01 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.01 share 0.00 | 5 s
+DE3  cert   r 50.496    s 50.496    | L - T0 mean  -0.15 max -0.02 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.02 share 0.00 | 10 s
+DE3  rand   r 34.8413   s 32.9921   | L - T0 mean  -0.11 max -0.02 | above T0 0.00 | above KEEP-T (0.00): mean 0.000 max -0.02 share 0.00 | 8 s
+class  n | L - T0: mean, worst mean, worst max | above T0: mean, worst | above KEEP-T: mean, worst mean, worst max
+DD2 10 |  -0.15  -0.02   0.16 | 0.00 0.00 | (0.00) 0.000 0.002 0.16
+DD3 10 |  -0.12  -0.06   0.48 | 0.00 0.03 | (0.00) 0.003 0.030 0.48
+DD4 10 |  -0.21  -0.06   0.29 | 0.00 0.00 | (0.00) 0.000 0.005 0.29
+DD5 10 |  -0.21  -0.12  -0.02 | 0.00 0.00 | (0.00) 0.000 0.000 -0.02
+DE2 10 |  -0.15  -0.10   0.00 | 0.00 0.00 | (0.00) 0.000 0.000 0.00
+DE3 10 |  -0.12  -0.10  -0.01 | 0.00 0.00 | (0.00) 0.000 0.000 -0.01

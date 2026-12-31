@@ -1,0 +1,4 @@
+"""addpatch.py FIN DIR : finished files of DIR/plan.json marked `patch` join FIN/plan.json: their rectangles replace those of the other files (onepass.py `patched`, StoXs). A strip needs the same treatment as the cell above it"""
+import sys,os,json,glob; F,D=sys.argv[1:]; p=json.load(open(F+'/plan.json')); q=json.load(open(D+'/plan.json')); n={f['name'] for f in p['files']}; N=[f for f in q['files'] if f.get('patch') and f['name'] not in n and os.path.exists(F+'/lib/One%s.olean'%f['name'])]
+for f in N: C=set(map(tuple,f['cells'])); assert all((c,-1) in C for c,e in C if e==0) and all((c,0) in C for c,e in C if e<0)
+os.link(F+'/plan.json',F+'/plan-%d.json'%(1+len(glob.glob(F+'/plan-*.json')))); p['files']+=N; json.dump(p,open(F+'/plan.new','w')); os.replace(F+'/plan.new',F+'/plan.json'); print('added',[f['name'] for f in N],len(p['files']),'files')

@@ -1,0 +1,2 @@
+# now.sh : finished patches into the plan, beelink's files, all rows -> all.npz, cells still to come -> maskplan.json
+cd ~/claude/disk42-search/fifteen; T=/tmp/sigma15-native; timeout 300 bash lean/native/store/fetchb.sh only; for d in $T/finP*[0-9]; do .pyenv/bin/python3 lean/native/store/addpatch.py $T/fin $d | rg -v "added \[\]"; done; .pyenv/bin/python3 $T/undone.py; .pyenv/bin/python3 lean/native/store/onepass.py export $T/fin $T/all.npz

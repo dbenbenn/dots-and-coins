@@ -1,0 +1,1 @@
+s=$SECONDS; L=~/claude/disk42-search/fifteen-run/logs/last.log; new(){ awk '/corner6/{p=1} p' $L; }; while [ $((SECONDS-s)) -lt 560 ]; do new | rg -q 'FAILED [1-9]|FAILED \||sorry|=== END|failing triples: stop|rror|ok [1-9][0-9]* failed' && break; systemctl --user is-active -q job-sigma15-last || break; sleep 8; done; date +%T; new | tail -4 | cut -c1-200

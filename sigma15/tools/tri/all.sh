@@ -1,0 +1,1 @@
+(time LEAN_NUM_THREADS=8 nice -n 10 timeout 115 ./tri . $1 13 $(seq 13 637) > r$1.txt) 2>&1 | grep -E "real|user"; awk '{gsub(",","");e+=$4;q+=$6;g+=$8;b+=$10;ms+=$11} END{print e,q,g,b,ms/1000 " s",NR}' r$1.txt

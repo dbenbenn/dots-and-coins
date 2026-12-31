@@ -1,0 +1,1 @@
+s=$SECONDS; while [ $((SECONDS-s)) -lt 540 ]; do rg -q ^END /tmp/sigma15-native/finP29/run.log && break; sleep 10; done; cat /tmp/sigma15-native/finP29/run.log | tail -2; timeout 15 ssh beelink 'tail -1 jobs/sigma15-pairs-b17/run.log; ps -eo etime,time,rss,args | rg "[-]j16 .*b17" | cut -c1-40'; ps -eo etime,time,rss,args | rg "[-]j8 .*finP29" | cut -c1-40
