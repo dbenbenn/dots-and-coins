@@ -13,7 +13,7 @@ Each number below is the largest n such that every n points in the plane can be 
 | σ | any disjoint disks (the coin puzzle) | 15 | 38 |
 | σ̂ | any disks, every point in exactly one | 18 | 131 |
 
-The status page says who proved each bound and which proofs are checked in Lean. The bound σ ≥ 15 is proved in Lean with compiled computations (`native_decide`) and is not on prove2.me; σ ≥ 14 is fully checked there.
+The status page says who proved each bound and which proofs are checked in Lean. The bound σ ≥ 15 is proved in Lean with compiled computations (`native_decide`): sources in [sigma15](sigma15/). prove2.me does not accept such proofs, so the [statement](https://prove2.me/theorems/a73b6454-91e7-5759-9cbc-95131211967c) is open there; σ ≥ 14 is fully checked there.
 
 ## Interactive pages
 
@@ -27,6 +27,7 @@ The status page says who proved each bound and which proofs are checked in Lean.
 ## Contents
 
 - `docs/`: the pages above and their tests; `docs/publish.sh` runs the tests, pushes and waits until the pages are live
+- `sigma15/`: the Lean proof of σ ≥ 15 with compiled computations, see [sigma15/README.md](sigma15/README.md)
 - `search/`: the search programs that found these sets, and the sets as plain text files, see [search/README.md](search/README.md)
 
 The paper on 13 points is in [thirteen-points](https://github.com/dbenbenn/thirteen-points).
