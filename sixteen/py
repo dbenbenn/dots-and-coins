@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# python with numpy, scipy, torch (the environment of ../fifteen)
+export OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-2} OMP_NUM_THREADS=${OMP_NUM_THREADS:-8}
+P=${PYENV16:-/nix/store/803lkig41ns388h87mwxlf81kla0rmi8-python3-3.13.18-env}
+exec $P/bin/python3 -u "$@"

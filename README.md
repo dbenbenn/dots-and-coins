@@ -24,6 +24,7 @@ The status page says who proved each bound and which proofs are checked in Lean.
 - [Shortfall and excess](https://dbenbenn.github.io/dots-and-coins/shortfall.html): the idea behind the proof for 13 points
 - [Fourteen points, 364 triangles](https://dbenbenn.github.io/dots-and-coins/triangles.html): the new idea in the proof for 14 points
 - [Fifteen points: credit for every neighbor](https://dbenbenn.github.io/dots-and-coins/fifteen.html): what changed against the proof for 14 points
+- [Sixteen points: what would it take?](https://dbenbenn.github.io/dots-and-coins/sixteen.html): notes from a numerical study of ways to reach 16; nothing proved (programs and report in `sixteen/`)
 
 ## Contents
 
