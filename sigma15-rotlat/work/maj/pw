@@ -1,0 +1,4 @@
+#!/bin/sh
+# python with T threads (default 2), nice 5
+H=$(dirname "$(readlink -f "$0")"); P=$H/../../.pyenv/bin/python3
+exec env OMP_NUM_THREADS=${T:-2} OPENBLAS_NUM_THREADS=${T:-2} nice -n 5 $P "$@"

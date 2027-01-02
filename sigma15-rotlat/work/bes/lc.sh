@@ -1,0 +1,1 @@
+cd /home/claude/claude/prove2me_workspace; X=$1; time LEAN_PRIORITY=8 lake env lean --load-dynlib=/tmp/libbes.so -o .lake/build/lib/lean/Solutions/Sigma15R/$X.olean -i .lake/build/lib/lean/Solutions/Sigma15R/$X.ilean Solutions/Sigma15R/$X.lean && cp Solutions/Sigma15R/$X.lean ~/claude/disk42-search/fifteen/rotlat/lean/

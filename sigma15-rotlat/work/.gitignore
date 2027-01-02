@@ -1,0 +1,7 @@
+bes/data/
+bes/proto
+C/*.bin
+__pycache__/
+run/
+pairs/
+scans/

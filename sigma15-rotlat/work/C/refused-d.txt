@@ -1,0 +1,12 @@
+# refused roots and expensive roots found by part D (merged cells [1.99998, 2.0005], out-Efinal and out-J3final); cell k i2 i1 : what
+# refused: real gap (not caps); margin = P - H (floats, Hpt) at the refused point
+Ez536865543_139587 41 163 212 : refused by 3, 4; passes with 2 (567 boxes); margin 1.10
+Jz536865543_139587 16 73 247 : refused by 3, 4; passes with 2 (5807 boxes); margin 1.08
+Jz536865543_139587 34 13 248 : refused by 1, 2 AND 3 (670 boxes, gap -.0207; program 2: 661 boxes, gap -.00008); margin .716
+Jz536865543_139587 43 122 231 : refused by 1, 2 (3910 boxes, gap -.000015); passes with 3 (927 boxes); margin .559
+# expensive, the same count with 2, 3 and 4
+Jz536865543_139587 30 105 242 : 262323 boxes
+Jz536865543_139587 30 105 241 : 128043 boxes
+Jz536865543_139587 30 105 239 : 22641 boxes
+Jz536865543_139587 40 137 229 : 237933 boxes
+Jz536865543_139587 40 137 225 : 58955 boxes

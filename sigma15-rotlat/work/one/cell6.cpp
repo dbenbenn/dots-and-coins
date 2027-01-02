@@ -1,0 +1,3 @@
+#include "cell6.h"
+extern "C" void cell6_(D x,D y,D h1,D h2,const D*w,D tolX,int lmin,int lmax,int lJ,int linJ,D*o){ Par C; setw(C,w); C.h1=h1; C.h2=h2; C.tolX=tolX; C.lmin=lmin; C.lmax=lmax; C.lJ=lJ; C.opt=linJ; cell4(C,x,y); o[0]=C.A; o[1]=C.X; o[2]=C.Y; o[3]=C.ev; for(int i=0;i<5;i++) { o[4+i]=C.acc[i]; o[9+i]=C.ls[i]; } }
+extern "C" void cone6_(D x0,D x1,D k0,D k1,const D*w,D tolX,int lmin,int lmax,int lJ,D*o){ Par C; setw(C,w); D X0=x0,X1=x1,Y0=x0*k0,Y1=x1*k1; C.h1=(X1-X0)/2; C.h2=(Y1-Y0)/2; C.cone=true; C.k0=k0; C.k1=k1; C.ex=x1; C.tolX=tolX; C.lmin=lmin; C.lmax=lmax; C.lJ=lJ; cell4(C,(X0+X1)/2,(Y0+Y1)/2); o[0]=C.A; o[1]=C.X; o[2]=C.Y; o[3]=C.ev; }

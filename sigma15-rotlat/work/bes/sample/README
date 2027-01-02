@@ -1,0 +1,3 @@
+Dat*.lean are generated and not in git: from rotlat/bes run
+python3 gendat.py sample/DatE.lean DE E 2.0 2.01; python3 gendat.py sample/DatJ.lean DJ J 2.0 2.01; python3 gendat.py sample/DatK.lean DK J 0.42 0.43
+then bash besc.sh (once) and bash sm.sh X for DatE DatJ DatK, then ThmE ThmJ FullE FullJ.

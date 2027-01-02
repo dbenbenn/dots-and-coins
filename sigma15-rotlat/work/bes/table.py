@@ -1,0 +1,15 @@
+"""table.py : writes rotlat/data/pairs-status.md (state of every z cell in rotlat/pairs and of every group in rotlat/scans) and rotlat/data/series.sha256 (the wave files used, with their checksums)"""
+import json,os,re
+H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R=H+'/pairs'; c=json.load(open(R+'/cfg.json')); B=H+'/scans'; b=json.load(open(B+'/cfg.json')); pl=json.load(open(B+'/plan.json'))
+rd=lambda f:open(f).read() if os.path.exists(f) else ''
+pr={m[1]:(m[2],m[3]) for m in re.finditer(r'(?m)^(\w+) z .*?, ([\d.]+) thread h for the cell; (\d+) base cells fail',rd(R+'/probe.txt')+rd(R+'/probe-beelink.txt'))}; hd={m[1]:'not complete' if 'INCOMPLETE' in m[0] else m[2] for m in re.finditer(r'(?m)^(\w+) z .*?pass, (\d+) fail.*',rd(R+'/hard.txt')+rd(R+'/hard-beelink.txt'))}
+o=['# Pair run: state of the z cells (written by bes/table.py)','','library SHA-256 and program: NOTES-D.md. Probe: 1/8 of the rows. Proved: all parts compiled by Lean.','','|cell|z|probe, thread h|probe, failures|hard roots, failures|parts proved|thread h|expected, still to do|','|---|---|---|---|---|---|---|---|']; done=tot=left=0; est=json.load(open(H+'/data/hours.json')); cu={k:v[2] for k,v in json.load(open(R+'/depth.json')).items() if isinstance(v,list) and len(v)>2}   # hours.json: thread hours expected for a cell (part C's measurements, neighbors)
+rw=json.loads(rd(R+'/rows.json') or '{}')   # single rows with another program
+for x in c['cells']:
+    n=x['name']; p=h=0; K=cu.get(n) or list(range(0,44,c['slices'])); K=K+[1000*(y[0]+1)+y[1] for y in rw.get(n,[])]; e=est.get(n,est[''][x['K']]); ok=lambda k:os.path.exists('%s/lib/PkB_%s_%d.id'%(R,n,k))
+    K9=[z for z in K if z<44]; g={a:sum((12 if s==0 else 2.5 if s<5 else 1 if s<16 else .5 if s<30 else 3) if len(K9)>2 else 1 for s in range(a,b)) for a,b in zip(K9,K9[1:]+[44])}; l=e*sum(g.get(k,.1) for k in K if not ok(k))/sum(g.values()); left+=l   # a part counts by its slices; slice 0 alone is about 40 % of a cell next to z = 2
+    for k in K:
+        t=rd('%s/log/PkB_%s_%d.log'%(R,n,k)); m=re.search(r'-- ([\d.]+) s, (\d+) threads',t); h+=float(m[1])*int(m[2])/3600 if m else 0; p+=os.path.exists('%s/lib/PkB_%s_%d.id'%(R,n,k))
+    done+=p==len(K); tot+=h; o.append('|%s|%.6f to %.6f|%s|%s|%s|%d of %d|%.2f|%s|'%(n,x['z0']/2**28,x['z1']/2**28,*pr.get(n,('','')),hd.get(n,''),p,len(K),h,'%.1f'%l if l else ''))
+o+=['','**%d of %d z cells proved, %.1f thread hours; about %.0f thread hours still to do.**'%(done,sum(len(v) for v in c.get('work',c['allow']).values()),tot,left),'','|scan group|z|parts proved|','|---|---|---|']+['|%s|%.6f to %.6f|%d of %s|'%(g['name'],*g['z'],sum(os.path.exists(B+'/lib/BkB_%s.olean'%q['id']) for q in pl.get(g['name'],{'parts':[]})['parts']),len(pl[g['name']]['parts']) if g['name'] in pl else '?') for g in b['groups']]
+open(H+'/data/pairs-status.md','w').write('\n'.join(o)+'\n'); open(H+'/data/series.sha256','w').write(''.join('%s  %s\n'%(n['sha'],n['file']) for _,n in sorted(c['nodes'].items()))); print(o[-len(b['groups'])-4])

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec env OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 5 /home/claude/claude/disk42-search/fifteen/.pyenv/bin/python3 "$@"
