@@ -16,7 +16,7 @@ As for 13 and 14 points, suppose that no shifted and turned copy of the hexagona
 - `pair`: an upper bound T(r, s, θ) for the mean contribution of a pair of partners at distances r, s seen under the angle θ;
 - `tri`: with positive semidefinite kernels added (as for 14 points), the resulting function of a triangle is negative for all triangles with sides up to 56.
 
-`Solutions/Sigma15/Main.lean` proves that these facts give the theorem (`fifteen_points_of_facts`). Points farther apart than 56 fall into groups that are covered separately.
+`Solutions/Sigma15/Main.lean` proves that these facts give the theorem (`fifteen_points_of_facts`). Points farther apart than 56 fall into groups that are covered separately. A later proof covers them by one copy of the packing: [`sigma15-rotlat`](../sigma15-rotlat/README.md).
 
 ## Contents
 
@@ -25,7 +25,7 @@ As for 13 and 14 points, suppose that no shifted and turned copy of the hexagona
 | `Solutions/Sigma15/` | the theory and the checkers with their soundness proofs (314 modules; no `sorry`, no axioms beyond the three standard ones) |
 | `Solutions/Sigma14/`, `Definitions/` | the 12 modules of the proof for 14 points that are used, and the published definitions |
 | `generated/single/` | 71 runs for `one` (`SRun*`), 34 of them in corrected form (`SFix*`), and `SAll` |
-| `generated/pairs/` | 245 files of pairs for `pair` (`Str*`, `One*`), their sets and grids |
+| `generated/pairs/` | 245 files of pairs for `pair` (`Str*`, `One*`), their sets and grids. 72 of them (144 modules) were missing here until 2 January 2027; the compiled files made from them were always part of the proof |
 | `generated/final/` | tables, triangle check (`Tri*`, `Fine`), assembly (`Par*`, `Use*`, `PairAll`, `Final`), and `Fifteen.lean` with the theorem |
 | `tools/` | the programs that wrote the generated files and ran them (`store/final.sh` is the last step) |
 | `search/` | how the proof was found: floating-point searches, training of the certificate, notes (not part of the proof) |
