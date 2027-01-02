@@ -1,0 +1,42 @@
+1 a6671208f2f1775073eeabe7f9cfdf688f9482bb658df452e9ab04eec8388a35 same
+2 f4e91ff63a46c168bb3faf950a11230e0fec2253eeeef5f96cf7d1b70c01c0cb same (linked again)
+3 ad3045806b3f3afa053a015570db3a43b8574c4931ef31e8d109000a9f4d1924 same
+4 c67c27fb5d26986c30ca206af69d75842204b783a46ee9c9dd97e025cbc8b71f same
+5 112ef54dfcf3ccfe97155406a69ca0549cc91e62ba779a1d6c4b5832e0a2fa07 same (linked again)
+6 112ef54dfcf3ccfe97155406a69ca0549cc91e62ba779a1d6c4b5832e0a2fa07 same (linked again)
+7 f093d9931ddde14c8375006a2a364ce994092c92884a01f8877a7e4367c9ee08 same (linked again)
+8 6fc3bf7ade2d54ff13a5fb8f59f9210fb63d3dd3d020db6e7b37db0a56ea8ebd same
+9 6fc3bf7ade2d54ff13a5fb8f59f9210fb63d3dd3d020db6e7b37db0a56ea8ebd same
+scans 017d3ffdc8a68797b33b70a72e2750b7ca15fc52833dd5544cc9dafcfef08d5d same
+DIFFERENT PkB_E13_0 libpair.so 1 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+DIFFERENT PkB_J43_0 libpair.so 0 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+DIFFERENT PkB_E27_22 libpair2.so 0 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+DIFFERENT PkB_J90_22 libpair3.so 0 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+DIFFERENT PkB_J101_22 libpair4.so 0 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+DIFFERENT PkB_E34_22 libpair4.so 0 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+DIFFERENT PkB_J82_1 libpair6.so 0 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+DIFFERENT PkB_J92_22 libpair6.so 0 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+DIFFERENT PkB_Jz536865543_139587_42 libpair8.so 0 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+DIFFERENT PkB_J81_1 libpair9.so 0 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+DIFFERENT BkB_E0_P0 libbes.so 0 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+DIFFERENT BkB_J4_J0 libbes.so 0 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+DIFFERENT BkB_J5_J2 libbes.so 0 s: error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+1
+control, must be refused: NOT REFUSED error: no default toolchain configured. run `elan default stable` to install & c
+END recheck
+SAME PkB_E13_0 libpair.so 62 s
+SAME PkB_J43_0 libpair.so 143 s
+SAME PkB_E27_22 libpair2.so 69 s
+SAME PkB_J90_22 libpair3.so 393 s
+SAME PkB_J101_22 libpair4.so 223 s
+SAME PkB_E34_22 libpair4.so 196 s
+SAME PkB_J82_1 libpair6.so 415 s
+SAME PkB_J92_22 libpair6.so 358 s
+SAME PkB_Jz536865543_139587_42 libpair8.so 265 s
+SAME PkB_J81_1 libpair9.so 454 s
+SAME BkB_E0_P0 libbes.so 191 s
+SAME BkB_J4_J0 libbes.so 157 s
+SAME BkB_J5_J2 libbes.so 147 s
+1
+control, must be refused: evaluated that the proposition is false
+END recheck
